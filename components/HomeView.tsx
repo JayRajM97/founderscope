@@ -8,6 +8,7 @@ import { getSky, isDateKey, localDateKey, Sky, sunSignForBirthday } from "@/lib/
 import { Sign, SIGNS } from "@/lib/zodiac";
 import DesignSwitcher from "./DesignSwitcher";
 import Mascots from "./Mascots";
+import PopupScene from "./PopupScene";
 
 export default function HomeView() {
   const [sky, setSky] = useState<Sky | null>(null);
@@ -30,6 +31,7 @@ export default function HomeView() {
 
       <section className="hero">
         <Mascots />
+        <PopupScene />
         <h1>
           Your daily horoscope, <em>read by the people who built Silicon Valley.</em>
         </h1>

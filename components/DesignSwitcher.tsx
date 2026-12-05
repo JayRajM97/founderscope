@@ -5,19 +5,21 @@ import { useEffect, useState } from "react";
 export const DESIGNS = [
   { id: "board", label: "Default" },
   { id: "storybook", label: "Storybook" },
+  { id: "sunny", label: "Pop-up" },
 ] as const;
 
 export type DesignId = (typeof DESIGNS)[number]["id"];
 export const DESIGN_KEY = "fs-design";
 
 /** Runs before first paint (see layout) so the saved design never flashes the wrong theme. */
-export const DESIGN_BOOT_SCRIPT = `try{var d=localStorage.getItem("${DESIGN_KEY}");if(d==="storybook")document.documentElement.dataset.design=d}catch(e){}`;
+export const DESIGN_BOOT_SCRIPT = `try{var d=localStorage.getItem("${DESIGN_KEY}");if(d==="storybook"||d==="sunny")document.documentElement.dataset.design=d}catch(e){}`;
 
 export default function DesignSwitcher() {
   const [design, setDesign] = useState<DesignId>("board");
 
   useEffect(() => {
-    setDesign(document.documentElement.dataset.design === "storybook" ? "storybook" : "board");
+    const current = document.documentElement.dataset.design;
+    setDesign(DESIGNS.some((d) => d.id === current) ? (current as DesignId) : "board");
   }, []);
 
   function change(next: DesignId) {

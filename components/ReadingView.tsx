@@ -6,6 +6,7 @@ import SplitFlap from "./SplitFlap";
 import ShareBar from "./ShareBar";
 import DesignSwitcher from "./DesignSwitcher";
 import Mascots from "./Mascots";
+import PopupScene from "./PopupScene";
 import { formatBirthday } from "@/lib/advisors";
 import { formatDateKey, getReading, MOOD_LABEL } from "@/lib/reading";
 import { isDateKey, localDateKey } from "@/lib/sky";
@@ -88,6 +89,7 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
 
           <section className="forecast">
             <Mascots variant="small" />
+            <PopupScene variant="small" />
             <p className="kicker">
               {reading.sky.moonPhaseEmoji} {reading.sky.moonPhaseName} · Moon in {reading.sky.moonSign.name}
               {reading.sky.mercuryRetrograde ? " · ☿ Retrograde" : ""}

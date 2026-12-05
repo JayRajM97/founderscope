@@ -1187,3 +1187,449 @@ a {
 [data-design="storybook"] .footer a {
   color: #0086fc;
 }
+
+.popup-scene {
+  display: none;
+}
+
+/* =====================================================================
+   POP-UP design
+   VOICE: pop-up storybook diorama on a sunny afternoon
+   IDEA: the page is a flat paper scene; a blue globe with canal houses carries the headline
+   PICTURE: globe dome + houses + clouds in the hero, a small dome on readings
+   COLOUR and TYPE: signal yellow canvas, globe azure, charcoal ink, cloud white; Changa One + Arial
+   LAYOUT: same column, flat blocks, square corners, circles only for globe and badges
+   ===================================================================== */
+
+[data-design="sunny"] {
+  color-scheme: light;
+  --bg: #ffe600;
+  --panel: #ffffff;
+  --panel-2: #ffffff;
+  --line: #333333;
+  --text: #333333;
+  --muted: #5c5a4a;
+  --amber: #007fff;
+  --amber-dim: #333333;
+  --pop: var(--font-pop), "Lilita One", "Arial Rounded MT Bold", sans-serif;
+  --chrome: Arial, Helvetica, sans-serif;
+}
+[data-design="sunny"] body {
+  background: #ffe600;
+  color: #333;
+  font-family: var(--chrome);
+}
+
+/* ticker + top bar: utilitarian Arial signposts */
+[data-design="sunny"] .ticker {
+  background: #333;
+  border: 0;
+  mask-image: none;
+  font-family: var(--chrome);
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+[data-design="sunny"] .tick {
+  color: #fff;
+  border-right-color: #555;
+}
+[data-design="sunny"] .tick-sign,
+[data-design="sunny"] .tick-glyph,
+[data-design="sunny"] .tick-who {
+  color: #ffe600;
+}
+[data-design="sunny"] .tick-mood {
+  color: #fff;
+}
+[data-design="sunny"] .topbar {
+  font-family: var(--chrome);
+  font-size: 14px;
+  letter-spacing: 0;
+}
+[data-design="sunny"] .brand {
+  font-family: var(--pop);
+  font-weight: 400;
+  font-size: 24px;
+  letter-spacing: 0;
+  color: #333;
+}
+[data-design="sunny"] .topbar-date {
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+[data-design="sunny"] .design-switch select {
+  font: 400 14px var(--chrome);
+  text-transform: uppercase;
+  color: #333;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23333333' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  border: 0;
+  border-bottom: 2px solid #333;
+  border-radius: 0;
+  padding: 8px 24px 6px 4px;
+  background-position: right 4px center;
+}
+[data-design="sunny"] .design-switch select:focus-visible {
+  outline-color: #007fff;
+}
+
+/* hero: globe dome joins a blue headline block */
+[data-design="sunny"] .popup-scene {
+  display: block;
+}
+[data-design="sunny"] .popup-scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+[data-design="sunny"] .popup-small {
+  max-width: 380px;
+  margin: 0 auto 4px;
+}
+[data-design="sunny"] .hero {
+  padding-top: 12px;
+}
+[data-design="sunny"] .hero h1 {
+  margin: 0;
+  background: #007fff;
+  color: #fff;
+  font-family: var(--pop);
+  font-weight: 400;
+  font-size: clamp(40px, 9.5vw, 72px);
+  line-height: 0.82;
+  letter-spacing: 0;
+  text-align: center;
+  text-wrap: balance;
+  padding: 6px 18px 36px;
+  margin-top: -1px; /* overlap the scene by a pixel so no hairline gap appears */
+}
+[data-design="sunny"] .hero h1 em {
+  font-style: normal;
+  color: #ffe600;
+}
+[data-design="sunny"] .lede {
+  color: #333;
+  font-size: 17px;
+  margin-top: 24px;
+}
+[data-design="sunny"] .lede strong {
+  color: #333;
+}
+[data-design="sunny"] .sky-line {
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  color: #333;
+  font-family: var(--chrome);
+  text-transform: uppercase;
+  font-size: 12px;
+}
+[data-design="sunny"] .retro {
+  color: #333;
+  text-decoration: underline;
+}
+[data-design="sunny"] .section-title {
+  font-family: var(--pop);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #333;
+  margin-top: 52px;
+}
+[data-design="sunny"] .muted {
+  color: #333;
+}
+
+/* flat white blocks, square corners, no borders or shadows */
+[data-design="sunny"] .sign-tile,
+[data-design="sunny"] .seat,
+[data-design="sunny"] .stat,
+[data-design="sunny"] .roster li,
+[data-design="sunny"] .finder,
+[data-design="sunny"] .notice {
+  background: #fff;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+[data-design="sunny"] .sign-tile {
+  transition: transform 0.15s;
+}
+[data-design="sunny"] .sign-tile:hover,
+[data-design="sunny"] .sign-tile:focus-visible {
+  background: #fff;
+  transform: translateY(-3px) rotate(-1deg);
+}
+[data-design="sunny"] .sign-glyph {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 1440px;
+  background: #007fff;
+  color: #fff;
+  font-size: 24px;
+}
+[data-design="sunny"] .sign-name {
+  font-family: var(--pop);
+  font-weight: 400;
+  font-size: 20px;
+  margin-top: 10px;
+  color: #333;
+}
+[data-design="sunny"] .sign-dates,
+[data-design="sunny"] .sign-patron {
+  font-family: var(--chrome);
+  color: #333;
+  letter-spacing: 0;
+}
+[data-design="sunny"] .sign-patron {
+  font-size: 11px;
+}
+[data-design="sunny"] .finder label {
+  color: #333;
+  font-family: var(--pop);
+  font-size: 20px;
+}
+[data-design="sunny"] .finder input {
+  background: #ffe600;
+  border: 0;
+  border-bottom: 2px solid #333;
+  border-radius: 0;
+  color: #333;
+  color-scheme: light;
+  font-size: 16px;
+}
+[data-design="sunny"] .finder-note {
+  color: #333;
+}
+
+[data-design="sunny"] .badge {
+  border-radius: 1440px;
+  background: #007fff;
+  color: #fff;
+  font-family: var(--pop);
+  font-weight: 400;
+  font-size: 18px;
+}
+[data-design="sunny"] .badge.sm {
+  font-size: 14px;
+}
+[data-design="sunny"] .roster-name,
+[data-design="sunny"] .seat-name {
+  font-family: var(--pop);
+  font-weight: 400;
+  font-size: 20px;
+  color: #333;
+}
+[data-design="sunny"] .roster-name {
+  font-size: 17px;
+}
+[data-design="sunny"] .roster-sign,
+[data-design="sunny"] .seat-meta {
+  color: #333;
+  font-family: var(--chrome);
+}
+
+/* board: blue globe panel with white flip tiles */
+[data-design="sunny"] .board {
+  background: #007fff;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+[data-design="sunny"] .board-head,
+[data-design="sunny"] .row-label {
+  font-family: var(--chrome);
+  letter-spacing: 0;
+  color: #fff;
+}
+[data-design="sunny"] .board-head {
+  font-size: 13px;
+}
+[data-design="sunny"] .row-label {
+  font-size: 11px;
+}
+[data-design="sunny"] .board-glyph {
+  color: #ffe600;
+}
+[data-design="sunny"] .skip {
+  border: 0;
+  border-bottom: 2px solid #fff;
+  border-radius: 0;
+  color: #fff;
+  font-family: var(--chrome);
+  text-transform: uppercase;
+  padding: 2px 0;
+}
+[data-design="sunny"] .board-loading {
+  color: #fff;
+}
+[data-design="sunny"] .flap {
+  background: #fff;
+  border-radius: 0;
+  box-shadow: none;
+}
+[data-design="sunny"] .flap::after {
+  background: rgba(0, 127, 255, 0.35);
+}
+[data-design="sunny"] .flap-char {
+  font-family: var(--pop);
+  font-weight: 400;
+  color: #333;
+}
+[data-design="sunny"] .tone-cream .flap-char {
+  color: #333;
+}
+[data-design="sunny"] .tone-amber .flap {
+  background: #333;
+}
+[data-design="sunny"] .tone-amber .flap::after {
+  background: rgba(255, 255, 255, 0.15);
+}
+[data-design="sunny"] .tone-amber .flap-char {
+  color: #ffe600;
+}
+
+/* forecast */
+[data-design="sunny"] .kicker {
+  font-family: var(--chrome);
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+[data-design="sunny"] .headline {
+  font-family: var(--pop);
+  font-weight: 400;
+  color: #333;
+  font-size: clamp(38px, 8vw, 58px);
+  line-height: 0.86;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+[data-design="sunny"] .pill {
+  border: 0;
+  border-radius: 0;
+  background: #333;
+  color: #ffe600;
+  font-family: var(--chrome);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+[data-design="sunny"] .energy i {
+  border-radius: 0;
+  background: rgba(51, 51, 51, 0.18);
+}
+[data-design="sunny"] .energy i.on {
+  background: #333;
+}
+[data-design="sunny"] .horoscope,
+[data-design="sunny"] .apply {
+  color: #333;
+  font-family: var(--chrome);
+}
+[data-design="sunny"] .notice a,
+[data-design="sunny"] .footer a {
+  color: #333;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* council */
+[data-design="sunny"] .seat-kind {
+  border-radius: 0;
+  background: #ffe600;
+  color: #333;
+  font-family: var(--chrome);
+  letter-spacing: 0;
+}
+[data-design="sunny"] .seat-kind.patron {
+  background: #007fff;
+  color: #fff;
+}
+[data-design="sunny"] .seat-why {
+  color: #333;
+  font-family: var(--chrome);
+}
+[data-design="sunny"] .quote {
+  border-left: 0;
+  padding: 0;
+}
+[data-design="sunny"] .quote p {
+  font-family: var(--pop);
+  font-weight: 400;
+  font-size: 27px;
+  line-height: 1.02;
+  color: #333;
+}
+[data-design="sunny"] .quote.long p {
+  font-size: 21px;
+  line-height: 1.08;
+}
+[data-design="sunny"] .quote footer {
+  font-family: var(--chrome);
+}
+[data-design="sunny"] .quote a {
+  color: #333;
+  border-bottom: 2px solid #333;
+}
+[data-design="sunny"] .apply span {
+  font-family: var(--chrome);
+  font-weight: 400;
+  color: #333;
+  border-bottom: 2px solid #333;
+  letter-spacing: 0;
+}
+
+/* stats */
+[data-design="sunny"] .stat-label {
+  font-family: var(--chrome);
+  letter-spacing: 0;
+  color: #333;
+}
+[data-design="sunny"] .stat-value {
+  font-family: var(--pop);
+  font-weight: 400;
+  font-size: 22px;
+  color: #333;
+}
+
+/* buttons: no fills, square, Arial caps */
+[data-design="sunny"] .btn {
+  background: transparent;
+  border: 2px solid #333;
+  border-radius: 0;
+  color: #333;
+  font: 400 14px var(--chrome);
+  text-transform: uppercase;
+}
+[data-design="sunny"] .btn:hover {
+  background: #fff;
+}
+[data-design="sunny"] .btn-primary {
+  background: transparent;
+  color: #333;
+  border-width: 3px;
+}
+[data-design="sunny"] .other-signs a {
+  border: 0;
+  border-radius: 0;
+  color: #333;
+  font-family: var(--chrome);
+  text-transform: uppercase;
+  font-size: 12px;
+  padding: 10px 12px;
+}
+[data-design="sunny"] .other-signs a:hover {
+  color: #333;
+  box-shadow: inset 0 -2px 0 #333;
+}
+[data-design="sunny"] .footer {
+  border-top: 0;
+  color: #333;
+  font-family: var(--chrome);
+}
