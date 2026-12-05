@@ -3039,3 +3039,141 @@ a {
 [data-design] .council-head .section-title {
   margin: 0;
 }
+
+/* ===================== Sign emblems (illustrated) ===================== */
+:root {
+  --em-fill: #6e4b17;
+  --em-face: #1f1a14;
+}
+[data-design="storybook"] {
+  --em-fill: #ffcd6c;
+  --em-face: #ffffff;
+}
+[data-design="sunny"] {
+  --em-fill: #ffe600;
+  --em-face: #ffffff;
+}
+[data-design="pixel"] {
+  --em-fill: #ab77ff;
+  --em-face: #ffffff;
+}
+.sign-emblem {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* sign tiles */
+.sign-glyph {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin: -2px 0 6px -4px;
+  color: var(--amber);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.sign-tile:hover .sign-glyph,
+.sign-tile:focus-visible .sign-glyph {
+  transform: rotate(-6deg) scale(1.08);
+}
+[data-design="storybook"] .sign-glyph {
+  width: 72px;
+  height: 72px;
+  margin: 0 0 6px;
+  padding: 9px;
+  border-radius: 50%;
+  color: #121212;
+  --em-fill: #ffffff;
+  --em-face: #fff3d6;
+}
+[data-design="sunny"] .sign-glyph {
+  width: 72px;
+  height: 72px;
+  margin: 0 0 4px;
+  padding: 10px;
+  color: #fff;
+  --em-fill: #ffe600;
+  --em-face: #007fff;
+}
+[data-design="pixel"] .sign-glyph {
+  width: 64px;
+  height: 64px;
+  margin: 0 0 4px;
+  padding: 1px;
+  border-radius: 4px;
+  color: #004012;
+  --em-fill: #ab77ff;
+  --em-face: #ffffff;
+}
+[data-design="pixel"] .sign-tile:nth-child(4n + 2) .sign-glyph { color: #004012; --em-fill: #ffffff; --em-face: #f1ffd2; }
+[data-design="pixel"] .sign-tile:nth-child(4n + 3) .sign-glyph { color: #004012; --em-fill: #ffddfa; }
+[data-design="pixel"] .sign-tile:nth-child(4n + 4) .sign-glyph { color: #004012; --em-fill: #ab77ff; }
+[data-design="pixel"] .sign-tile:hover .sign-glyph {
+  transform: none;
+}
+
+/* the big emblem next to the reading headline */
+.forecast-emblem {
+  float: right;
+  width: 92px;
+  height: 92px;
+  margin: 4px 0 8px 14px;
+  color: var(--amber);
+  shape-outside: circle(50%);
+}
+[data-design="storybook"] .forecast-emblem {
+  padding: 12px;
+  border-radius: 50%;
+  background: #ffcd6c;
+  color: #121212;
+  --em-fill: #fff;
+  --em-face: #fff3d6;
+}
+[data-design="sunny"] .forecast-emblem {
+  padding: 12px;
+  border-radius: 50%;
+  background: #007fff;
+  color: #fff;
+  --em-face: #007fff;
+}
+[data-design="pixel"] .forecast-emblem {
+  padding: 10px;
+  border-radius: 8px;
+  background: #99ecff;
+  color: #004012;
+  shape-outside: none;
+}
+[data-design="pixel"] .forecast-emblem[data-el="fire"] { background: #ffddfa; }
+[data-design="pixel"] .forecast-emblem[data-el="earth"] { background: #f1ffd2; }
+[data-design="pixel"] .forecast-emblem[data-el="water"] { background: #d0b7f9; --em-fill: #ffffff; --em-face: #f1ffd2; }
+@media (min-width: 640px) {
+  .forecast-emblem {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+/* tarot card backs */
+.tarot-back-mark {
+  width: 96px;
+  height: 96px;
+  padding: 14px;
+}
+[data-design="pixel"] .tarot-back-mark {
+  padding: 16px;
+  color: #004012;
+}
+
+/* sign links at the bottom of a reading */
+.other-signs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.other-signs .sign-emblem {
+  width: 22px;
+  height: 22px;
+  --em-fill: transparent;
+  --em-face: transparent;
+}

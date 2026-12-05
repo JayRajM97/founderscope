@@ -11,6 +11,7 @@ import Mascots from "./Mascots";
 import PopupScene from "./PopupScene";
 import PixelCritters from "./PixelCritters";
 import SignIcon from "./SignIcon";
+import SignEmblem from "./SignEmblem";
 import Avatar, { photoCredit } from "./Avatar";
 
 export default function HomeView() {
@@ -63,7 +64,7 @@ export default function HomeView() {
           {SIGNS.map((s) => (
             <Link key={s.slug} href={`/${s.slug}`} className="sign-tile">
               <span className="sign-glyph">
-                <SignIcon sign={s} />
+                <SignEmblem sign={s} />
               </span>
               <span className="sign-name">{s.name}</span>
               <span className="sign-dates">{s.dates}</span>

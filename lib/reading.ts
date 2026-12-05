@@ -232,7 +232,7 @@ export function getReading(sign: Sign, dateKey: string, sky: Sky = getSky(dateKe
       : `Moon in ${sky.moonSign.name} ${aspect.verb} your ${sign.name} sun`;
 
   const horoscope = [
-    `${pick(r, MOOD_TEXT[mood])} As a ${sign.name}, you ${sign.trait}.`,
+    `${pick(r, MOOD_TEXT[mood])} As ${/^[AEIOU]/.test(sign.name) ? "an" : "a"} ${sign.name}, you ${sign.trait}.`,
     `${MOON_WEATHER[sky.moonSign.index]} ${PHASE_TEXT[sky.moonPhaseName]}`,
   ];
   if (sky.mercuryRetrograde) {

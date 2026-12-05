@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { Die, PhotoCredit, SlotPhoto, Spin } from "./Avatar";
 import SignIcon from "./SignIcon";
+import SignEmblem from "./SignEmblem";
 import { formatBirthday } from "@/lib/advisors";
 import type { Advisor } from "@/lib/advisors";
 import { CouncilSeat, MOOD_LABEL, SEAT_TITLE } from "@/lib/reading";
@@ -172,7 +173,7 @@ export default function CouncilSpread({
 
               <div className="tarot-back" aria-hidden="true">
                 <span className="tarot-back-mark">
-                  <SignIcon sign={sign} />
+                  <SignEmblem sign={sign} />
                 </span>
                 <span className="tarot-back-word">{NUMERALS[i]}</span>
               </div>

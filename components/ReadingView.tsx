@@ -9,6 +9,7 @@ import Mascots from "./Mascots";
 import PopupScene from "./PopupScene";
 import PixelCritters from "./PixelCritters";
 import SignIcon from "./SignIcon";
+import SignEmblem from "./SignEmblem";
 import { PhotoCredit, SlotPhoto } from "./Avatar";
 import CouncilSpread, { DieTab, SeatSpin } from "./CouncilSpread";
 import { ADVISORS, Advisor, formatBirthday } from "@/lib/advisors";
@@ -218,6 +219,9 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
             <Mascots variant="small" />
             <PopupScene variant="small" />
             <PixelCritters variant="small" />
+            <span className="forecast-emblem" data-el={sign.element}>
+              <SignEmblem sign={sign} />
+            </span>
             <p className="kicker">
               {reading.sky.moonPhaseEmoji} {reading.sky.moonPhaseName} · Moon in {reading.sky.moonSign.name}
               {reading.sky.mercuryRetrograde ? " · ☿ Retrograde" : ""}
@@ -316,7 +320,7 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
           <nav className="other-signs" aria-label="Other signs">
             {SIGNS.filter((s) => s.slug !== sign.slug).map((s) => (
               <Link key={s.slug} href={`/${s.slug}`}>
-                <SignIcon sign={s} /> {s.name}
+                <SignEmblem sign={s} /> {s.name}
               </Link>
             ))}
           </nav>
