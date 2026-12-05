@@ -152,6 +152,8 @@ export interface CouncilSeat {
   kind: "patron" | "guest";
   mood: Mood;
   why: string;
+  /** Set when the visitor swapped in this patron with the dice. */
+  rolled?: boolean;
 }
 
 export interface Reading {
@@ -278,4 +280,27 @@ export function formatDateKey(dateKey: string, opts: Intl.DateTimeFormatOptions 
 export function addDays(dateKey: string, n: number): string {
   const [y, m, d] = dateKey.split("-").map(Number);
   return new Date(Date.UTC(y, m - 1, d + n, 12)).toISOString().slice(0, 10);
+}
+
+/** Everyone the dice may hand you as a stand-in patron: anyone not already at the table. */
+export function rollCandidates(council: CouncilSeat[]): Advisor[] {
+  const seated = new Set(council.map((s) => s.advisor.id));
+  return ADVISORS.filter((a) => !seated.has(a.id));
+}
+
+/**
+ * A rolled patron's seat. The quote still follows today's mood, and the same person
+ * always brings the same quote on a given day, so rolling back to them is consistent.
+ */
+export function rolledPatronSeat(reading: Reading, advisor: Advisor): CouncilSeat {
+  const r = rng(`${reading.dateKey}:${reading.sign.slug}:roll:${advisor.id}`);
+  const quote = chooseQuote(r, advisor, reading.mood) ?? chooseQuote(r, advisor, reading.secondMood) ?? pick(r, advisor.quotes);
+  return {
+    advisor,
+    quote,
+    kind: "patron",
+    mood: reading.mood,
+    rolled: true,
+    why: `The dice seated them. Born under ${advisor.sign.name}, they're standing in as your patron.`,
+  };
 }
