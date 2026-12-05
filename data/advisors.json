@@ -1,0 +1,199 @@
+[
+  {
+    "id": "larry-page",
+    "name": "Larry Page",
+    "short": "LARRY PAGE",
+    "role": "Co-founder, Google",
+    "born": "1973-03-26",
+    "quotes": [
+      { "text": "I think it is often easier to make progress on mega-ambitious dreams. I know that sounds completely nuts.", "source": "University of Michigan commencement, 2009", "url": "https://googlepress.blogspot.com/2009/05/larry-pages-university-of-michigan.html", "moods": ["go"], "apply": "Write down the 10x version of today's goal. That version has far fewer competitors." },
+      { "text": "But, since no one else is crazy enough to do it, you have little competition.", "source": "University of Michigan commencement, 2009", "url": "https://googlepress.blogspot.com/2009/05/larry-pages-university-of-michigan.html", "moods": ["opportunity"], "apply": "The idea that sounds slightly crazy out loud is the one worth a closer look today." },
+      { "text": "When a really great dream shows up, grab it!", "source": "University of Michigan commencement, 2009", "url": "https://googlepress.blogspot.com/2009/05/larry-pages-university-of-michigan.html", "moods": ["opportunity", "go"], "apply": "If an idea keeps coming back to you, give it one real hour today instead of another 'someday'." },
+      { "text": "Always work hard on something uncomfortably exciting!", "source": "University of Michigan commencement, 2009", "url": "https://googlepress.blogspot.com/2009/05/larry-pages-university-of-michigan.html", "moods": ["focus", "go"], "apply": "Pick the task that makes you a little nervous and a little excited, and start there." }
+    ]
+  },
+  {
+    "id": "sam-altman",
+    "name": "Sam Altman",
+    "short": "SAM ALTMAN",
+    "role": "CEO, OpenAI",
+    "born": "1985-04-22",
+    "quotes": [
+      { "text": "Compounding is magic. Look for it everywhere.", "source": "How To Be Successful", "url": "https://blog.samaltman.com/how-to-be-successful", "moods": ["caution", "focus"], "apply": "No jackpot swings today. Do the small thing that compounds: one more rep, one more user, one more page." },
+      { "text": "Self-belief is immensely powerful.", "source": "How To Be Successful", "url": "https://blog.samaltman.com/how-to-be-successful", "moods": ["go"], "apply": "Trust your judgment a little more than feels comfortable today." },
+      { "text": "Focus is a force multiplier on work.", "source": "How To Be Successful", "url": "https://blog.samaltman.com/how-to-be-successful", "moods": ["focus"], "apply": "Cut today's list down to the one thing that would make everything else easier." },
+      { "text": "It is much more important to work on the right thing than it is to work many hours.", "source": "How To Be Successful", "url": "https://blog.samaltman.com/how-to-be-successful", "moods": ["reset", "focus"], "apply": "Before you grind, spend 15 minutes asking whether this is even the right thing." },
+      { "text": "I believe that it's easier to do a hard startup than an easy startup.", "source": "How To Be Successful", "url": "https://blog.samaltman.com/how-to-be-successful", "moods": ["go", "opportunity"], "apply": "Lean toward the ambitious option. Important problems attract help." },
+      { "text": "If what you do can be done by someone else, it eventually will be, and for less money.", "source": "How To Be Successful", "url": "https://blog.samaltman.com/how-to-be-successful", "moods": ["caution"], "apply": "Careful day: skip the new bet and strengthen what makes you hard to replace." },
+      { "text": "Most people overestimate risk and underestimate reward.", "source": "How To Be Successful", "url": "https://blog.samaltman.com/how-to-be-successful", "moods": ["caution", "opportunity"], "apply": "Careful doesn't mean frozen. Check you're not overrating the risk, then take one small, smart bet." },
+      { "text": "Great work requires teams.", "source": "How To Be Successful", "url": "https://blog.samaltman.com/how-to-be-successful", "moods": ["people"], "apply": "Reach out to one talented person today, with no ask attached." },
+      { "text": "The days are long but the decades are short", "source": "The days are long but the decades are short", "url": "https://blog.samaltman.com/the-days-are-long-but-the-decades-are-short", "moods": ["reset"], "apply": "Zoom out. What would you regret not starting this year?" }
+    ]
+  },
+  {
+    "id": "ben-horowitz",
+    "name": "Ben Horowitz",
+    "short": "BEN HOROWITZ",
+    "role": "Co-founder, a16z",
+    "born": "1966-06-13",
+    "quotes": [
+      { "text": "There is always a move.", "source": "The Struggle", "url": "https://a16z.com/the-struggle/", "moods": ["caution", "reset"], "apply": "Feeling boxed in? List five possible moves, including the weird ones. One of them is real." },
+      { "text": "If you focus on how you might fail, then you will fail.", "source": "The Struggle", "url": "https://a16z.com/the-struggle/", "moods": ["focus", "caution"], "apply": "Be careful, but keep your eyes on the road, not on the wall." },
+      { "text": "If you survive long enough to see tomorrow, it may bring you the answer that seems so impossible today.", "source": "The Struggle", "url": "https://a16z.com/the-struggle/", "moods": ["caution", "reset"], "apply": "No heroics needed today. Staying in the game is the win." },
+      { "text": "You won't be able to share every burden, but share every burden that you can.", "source": "The Struggle", "url": "https://a16z.com/the-struggle/", "moods": ["people"], "apply": "Tell your team the real problem today. People rally around the truth." },
+      { "text": "Get the maximum number of brains on the problems even if the problems represent existential threats.", "source": "The Struggle", "url": "https://a16z.com/the-struggle/", "moods": ["people", "opportunity"], "apply": "Don't solve it alone. Put the hard problem in front of the smartest people you know." }
+    ]
+  },
+  {
+    "id": "elon-musk",
+    "name": "Elon Musk",
+    "short": "ELON MUSK",
+    "role": "CEO, Tesla & SpaceX",
+    "born": "1971-06-28",
+    "quotes": [
+      { "text": "Build sports car. Use that money to build an affordable car. Use that money to build an even more affordable car.", "source": "The Secret Tesla Motors Master Plan, 2006", "url": "https://www.tesla.com/secret-master-plan", "moods": ["caution", "opportunity"], "apply": "Don't jump straight to the giant version. Do the small, profitable step that pays for the next one." },
+      { "text": "the overarching purpose of Tesla Motors (and the reason I am funding the company) is to help expedite the move from a mine-and-burn hydrocarbon economy towards a solar electric economy", "source": "The Secret Tesla Motors Master Plan, 2006", "url": "https://www.tesla.com/secret-master-plan", "moods": ["focus", "go"], "apply": "Write one sentence on the real purpose behind today's grind, and let it decide what you skip." }
+    ]
+  },
+  {
+    "id": "marc-andreessen",
+    "name": "Marc Andreessen",
+    "short": "MARC ANDREESSEN",
+    "role": "Co-founder, a16z & Netscape",
+    "born": "1971-07-09",
+    "quotes": [
+      { "text": "The problem is desire. We need to want these things.", "source": "It's Time to Build, 2020", "url": "https://a16z.com/its-time-to-build/", "moods": ["go"], "apply": "Stop asking if it's possible. Ask if you want it badly enough, then start." },
+      { "text": "Building isn't easy, or we'd already be doing all this.", "source": "It's Time to Build, 2020", "url": "https://a16z.com/its-time-to-build/", "moods": ["caution", "reset"], "apply": "If today feels hard, that's the job. The easy things are already done." },
+      { "text": "And we need to demand more from one another.", "source": "It's Time to Build, 2020", "url": "https://a16z.com/its-time-to-build/", "moods": ["people"], "apply": "Raise the bar for your team today, starting with yourself." },
+      { "text": "we are in the middle of a dramatic and broad technological and economic shift in which software companies are poised to take over large swathes of the economy.", "source": "Why Software Is Eating the World, 2011", "url": "https://a16z.com/why-software-is-eating-the-world/", "moods": ["opportunity"], "apply": "Find one dull industry near you that still runs on spreadsheets and phone calls." }
+    ]
+  },
+  {
+    "id": "satya-nadella",
+    "name": "Satya Nadella",
+    "short": "SATYA NADELLA",
+    "role": "CEO, Microsoft",
+    "born": "1967-08-19",
+    "quotes": [
+      { "text": "Let's not be know-it-alls. Let's be 'learn-it-alls.'", "source": "Stanford GSB: Be Bold and Be Right, 2019", "url": "https://www.gsb.stanford.edu/insights/microsoft-ceo-satya-nadella-be-bold-be-right", "moods": ["reset", "people"], "apply": "Pick one thing you're sure about and go find out whether you're wrong." },
+      { "text": "We build technology so that others can build technology.", "source": "Stanford GSB: Be Bold and Be Right, 2019", "url": "https://www.gsb.stanford.edu/insights/microsoft-ceo-satya-nadella-be-bold-be-right", "moods": ["people", "opportunity"], "apply": "Make someone else's work easier today. Platforms win by helping others win." },
+      { "text": "You'll never escape working with people.", "source": "Stanford GSB: Be Bold and Be Right, 2019", "url": "https://www.gsb.stanford.edu/insights/microsoft-ceo-satya-nadella-be-bold-be-right", "moods": ["people", "caution"], "apply": "Tread carefully with others today. A little empathy now saves a week of friction later." }
+    ]
+  },
+  {
+    "id": "patrick-collison",
+    "name": "Patrick Collison",
+    "short": "PATRICK COLLISON",
+    "role": "Co-founder & CEO, Stripe",
+    "born": "1988-09-09",
+    "quotes": [
+      { "text": "Go deep on things. Become an expert.", "source": "Advice", "url": "https://patrickcollison.com/advice", "moods": ["focus"], "apply": "Ignore the timeline today and go one level deeper on a single topic." },
+      { "text": "Make friends over the internet with people who are great at things you're interested in.", "source": "Advice", "url": "https://patrickcollison.com/advice", "moods": ["people", "opportunity"], "apply": "Send one thoughtful message to someone whose work you admire." },
+      { "text": "To the extent that you enjoy working hard, do.", "source": "Advice", "url": "https://patrickcollison.com/advice", "moods": ["go"], "apply": "If the work feels good today, ride it. Don't stop just because the clock says so." },
+      { "text": "Don't stress out too much about how valuable the things you're going deep on are... but don't ignore it either.", "source": "Advice", "url": "https://patrickcollison.com/advice", "moods": ["caution", "reset"], "apply": "Keep going, but spend five minutes checking that the rabbit hole leads somewhere." },
+      { "text": "Aim to read a lot.", "source": "Advice", "url": "https://patrickcollison.com/advice", "moods": ["reset", "focus"], "apply": "Swap 30 minutes of scrolling for 30 minutes of a real book." },
+      { "text": "Some examples of people quickly accomplishing ambitious things together.", "source": "Fast", "url": "https://patrickcollison.com/fast", "moods": ["go", "opportunity"], "apply": "Read one example from the list, then ask: what's the 30-day version of my plan?" }
+    ]
+  },
+  {
+    "id": "peter-thiel",
+    "name": "Peter Thiel",
+    "short": "PETER THIEL",
+    "role": "Co-founder, PayPal & Palantir",
+    "born": "1967-10-11",
+    "quotes": [
+      { "text": "Every moment in business happens only once.", "source": "Zero to One, 2014", "url": "https://www.penguinrandomhouse.com/books/234730/zero-to-one-by-peter-thiel-with-blake-masters/", "moods": ["opportunity", "go"], "apply": "Today's opening won't come back in the same shape. If it's real, move." },
+      { "text": "What important truth do very few people agree with you on?", "source": "Zero to One, 2014", "url": "https://www.penguinrandomhouse.com/books/234730/zero-to-one-by-peter-thiel-with-blake-masters/", "moods": ["focus", "reset"], "apply": "Answer this in one sentence today. Then spend an hour on it." },
+      { "text": "If you are copying these guys, you aren't learning from them.", "source": "Zero to One, 2014", "url": "https://www.penguinrandomhouse.com/books/234730/zero-to-one-by-peter-thiel-with-blake-masters/", "moods": ["caution", "reset"], "apply": "Careful: don't chase what's working for someone else. Ask what only you can do." }
+    ]
+  },
+  {
+    "id": "paul-graham",
+    "name": "Paul Graham",
+    "short": "PAUL GRAHAM",
+    "role": "Co-founder, Y Combinator",
+    "born": "1964-11-13",
+    "quotes": [
+      { "text": "Live in the future, then build what's missing.", "source": "How to Get Startup Ideas", "url": "https://paulgraham.com/startupideas.html", "moods": ["opportunity", "go"], "apply": "Notice one thing that annoys you today and assume it's a product nobody has built yet." },
+      { "text": "One of the most common types of advice we give at Y Combinator is to do things that don't scale.", "source": "Do Things that Don't Scale", "url": "https://paulgraham.com/ds.html", "moods": ["caution", "opportunity"], "apply": "No big bets today. Go small and manual: help one user by hand." },
+      { "text": "One reason programmers dislike meetings so much is that they're on a different type of schedule from other people.", "source": "Maker's Schedule, Manager's Schedule", "url": "https://paulgraham.com/makersschedule.html", "moods": ["focus"], "apply": "Block a four-hour maker slot and decline anything that cuts it in half." },
+      { "text": "The more labels you have for yourself, the dumber they make you.", "source": "Keep Your Identity Small", "url": "https://paulgraham.com/identity.html", "moods": ["people", "reset"], "apply": "Skip the tribal argument on the timeline. Hold your opinions a little more loosely today." },
+      { "text": "Relentlessly prune bullshit, don't wait to do things that matter, and savor the time you have.", "source": "Life is Short", "url": "https://paulgraham.com/vb.html", "moods": ["reset", "focus"], "apply": "Cancel one pointless commitment and spend that hour on something that matters to you." },
+      { "text": "The way to figure out what to work on is by working.", "source": "How to Do Great Work", "url": "https://paulgraham.com/greatwork.html", "moods": ["reset", "go"], "apply": "Stop planning. Start the smallest real version and let the work tell you where to go." },
+      { "text": "There are great startup ideas lying around unexploited right under our noses.", "source": "Schlep Blindness", "url": "https://paulgraham.com/schlep.html", "moods": ["opportunity"], "apply": "Look at the boring, painful task everyone around you avoids. That's where the opening is." },
+      { "text": "If the company is default alive, we can talk about ambitious new things they could do. If it's default dead, we probably need to talk about how to save it.", "source": "Default Alive or Default Dead?", "url": "https://paulgraham.com/aord.html", "moods": ["caution"], "apply": "Before anything risky, do the math: at current burn and growth, do you make it? Answer that first." },
+      { "text": "One of the most important things I didn't understand about the world when I was a child is the degree to which the returns for performance are superlinear.", "source": "Superlinear Returns", "url": "https://paulgraham.com/superlinear.html", "moods": ["go"], "apply": "Momentum is on your side. Aim for great, not good. The gap is bigger than it looks." },
+      { "text": "I realized recently that what one thinks about in the shower in the morning is more important than I'd thought.", "source": "The Top Idea in Your Mind", "url": "https://paulgraham.com/top.html", "moods": ["focus", "reset"], "apply": "Notice where your mind drifts this morning. Make sure it's on the problem you care about." }
+    ]
+  },
+  {
+    "id": "naval",
+    "name": "Naval Ravikant",
+    "short": "NAVAL",
+    "role": "Co-founder, AngelList",
+    "born": "1974-11-05",
+    "quotes": [
+      { "text": "Seek wealth, not money or status.", "source": "How to Get Rich (without getting lucky)", "url": "https://nav.al/rich", "moods": ["reset", "focus"], "apply": "Skip the status games today. Put an hour into something that earns while you sleep." },
+      { "text": "Play iterated games. All returns in life, whether in wealth, relationships, or knowledge come from compound interest.", "source": "How to Get Rich (without getting lucky)", "url": "https://nav.al/rich", "moods": ["caution", "people"], "apply": "No shortcuts today. Pick the move that still looks smart on the hundredth repeat." },
+      { "text": "You are not going to get rich renting out your time.", "source": "How to Get Rich (without getting lucky)", "url": "https://nav.al/rich", "moods": ["reset", "go"], "apply": "Take one thing you do by the hour and turn it into a product, a template or code." },
+      { "text": "Learn to sell, learn to build, if you can do both, you will be unstoppable.", "source": "How to Get Rich (without getting lucky)", "url": "https://nav.al/rich", "moods": ["go", "opportunity"], "apply": "If you're a builder, sell something today. If you're a seller, build something." },
+      { "text": "Pick an industry where you can play long-term games with long-term people.", "source": "How to Get Rich (without getting lucky)", "url": "https://nav.al/rich", "moods": ["people", "caution"], "apply": "Invest an hour in a relationship you'd want to still have in ten years." },
+      { "text": "Escape competition through authenticity.", "source": "How to Get Rich (without getting lucky)", "url": "https://nav.al/rich", "moods": ["opportunity", "reset"], "apply": "Drop the copied playbook. Do the version only you would do." },
+      { "text": "Reading is faster than listening, doing is faster than watching.", "source": "How to Get Rich (without getting lucky)", "url": "https://nav.al/rich", "moods": ["focus", "go"], "apply": "Close the podcast. Ship something small instead." }
+    ]
+  },
+  {
+    "id": "ada-lovelace",
+    "name": "Ada Lovelace",
+    "short": "ADA LOVELACE",
+    "role": "First computer programmer",
+    "born": "1815-12-10",
+    "quotes": [
+      { "text": "We may say most aptly, that the Analytical Engine weaves algebraical patterns just as the Jacquard-loom weaves flowers and leaves.", "source": "Notes on the Analytical Engine, 1843", "url": "https://www.fourmilab.ch/babbage/sketch.html", "moods": ["opportunity", "go"], "apply": "Borrow a pattern from a completely different field and apply it to your problem today." },
+      { "text": "The Analytical Engine has no pretensions whatever to originate anything. It can do whatever we know how to order it to perform.", "source": "Notes on the Analytical Engine, 1843", "url": "https://www.fourmilab.ch/babbage/sketch.html", "moods": ["focus", "caution"], "apply": "Your tools, AI included, are only as good as your instructions. Be precise today." },
+      { "text": "In considering any new subject, there is frequently a tendency, first, to overrate what we find to be already interesting or remarkable; and, secondly, by a sort of natural reaction, to undervalue the true state of the case, when we do discover that our notions have surpassed those that were really tenable.", "source": "Notes on the Analytical Engine, 1843", "url": "https://www.fourmilab.ch/babbage/sketch.html", "moods": ["caution", "reset"], "apply": "Don't get swept up in today's hype, and don't overcorrect into cynicism either." }
+    ]
+  },
+  {
+    "id": "jeff-bezos",
+    "name": "Jeff Bezos",
+    "short": "JEFF BEZOS",
+    "role": "Founder, Amazon",
+    "born": "1964-01-12",
+    "quotes": [
+      { "text": "Day 2 is stasis. Followed by irrelevance. Followed by excruciating, painful decline. Followed by death. And that is why it is always Day 1.", "source": "2016 Letter to Shareholders", "url": "https://www.aboutamazon.com/news/company-news/2016-letter-to-shareholders", "moods": ["go", "reset"], "apply": "Treat today like Day 1. Question one process you follow only because it's always been done that way." },
+      { "text": "Most decisions should probably be made with somewhere around 70% of the information you wish you had.", "source": "2016 Letter to Shareholders", "url": "https://www.aboutamazon.com/news/company-news/2016-letter-to-shareholders", "moods": ["opportunity", "go"], "apply": "You know enough. Make the call you've been sitting on." },
+      { "text": "If you're good at course correcting, being wrong may be less costly than you think, whereas being slow is going to be expensive for sure.", "source": "2016 Letter to Shareholders", "url": "https://www.aboutamazon.com/news/company-news/2016-letter-to-shareholders", "moods": ["caution", "reset"], "apply": "Careful doesn't mean slow. Decide the reversible things fast and save your caution for the irreversible ones." },
+      { "text": "customers are always beautifully, wonderfully dissatisfied, even when they report being happy and business is great.", "source": "2016 Letter to Shareholders", "url": "https://www.aboutamazon.com/news/company-news/2016-letter-to-shareholders", "moods": ["people", "focus"], "apply": "Talk to one customer today. Their complaints are your roadmap." },
+      { "text": "Look, I know we disagree on this but will you gamble with me on it? Disagree and commit?", "source": "2016 Letter to Shareholders", "url": "https://www.aboutamazon.com/news/company-news/2016-letter-to-shareholders", "moods": ["people"], "apply": "If a debate is going in circles, say your piece, then commit to the decision anyway." }
+    ]
+  },
+  {
+    "id": "jensen-huang",
+    "name": "Jensen Huang",
+    "short": "JENSEN HUANG",
+    "role": "Co-founder & CEO, NVIDIA",
+    "born": "1963-02-17",
+    "quotes": [
+      { "text": "A zero-billion-dollar market is a good way to cause the company to think about how to go create something for the first time.", "source": "Stripe Sessions 2024, with Patrick Collison", "url": "https://stripe.com/sessions/2024/a-conversation-with-nvidias-jensen-huang", "moods": ["opportunity"], "apply": "Look for the market that doesn't exist yet, not the crowded one everyone is fighting over." },
+      { "text": "Feedback is learning.", "source": "Stripe Sessions 2024, with Patrick Collison", "url": "https://stripe.com/sessions/2024/a-conversation-with-nvidias-jensen-huang", "moods": ["people", "reset"], "apply": "Ask for honest feedback today, and give some, kindly and in the open." },
+      { "text": "Don't give up. They're so close. Greatness, it comes all of a sudden.", "source": "Stripe Sessions 2024, with Patrick Collison", "url": "https://stripe.com/sessions/2024/a-conversation-with-nvidias-jensen-huang", "moods": ["reset", "caution", "go"], "apply": "If it feels stuck, keep going. Breakthroughs tend to look like nothing right before they happen." },
+      { "text": "Look, I gut-checked against my core beliefs every day. I still do.", "source": "Stripe Sessions 2024, with Patrick Collison", "url": "https://stripe.com/sessions/2024/a-conversation-with-nvidias-jensen-huang", "moods": ["caution", "focus"], "apply": "Before any big decision today, check it against the three things you believe most." },
+      { "text": "The first principles by which you reasoned about your strategies, those first principles are easy to remember. It's not a long list.", "source": "Stripe Sessions 2024, with Patrick Collison", "url": "https://stripe.com/sessions/2024/a-conversation-with-nvidias-jensen-huang", "moods": ["focus"], "apply": "Write your first principles on one sticky note. Today, follow only what's on it." }
+    ]
+  },
+  {
+    "id": "steve-jobs",
+    "name": "Steve Jobs",
+    "short": "STEVE JOBS",
+    "role": "Co-founder, Apple",
+    "born": "1955-02-24",
+    "quotes": [
+      { "text": "You can't connect the dots looking forward; you can only connect them looking backward.", "source": "Stanford commencement, 2005", "url": "https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says", "moods": ["caution", "reset"], "apply": "Today might not make sense yet. Do the next right thing and trust that the story comes together later." },
+      { "text": "Your time is limited, so don't waste it living someone else's life.", "source": "Stanford commencement, 2005", "url": "https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says", "moods": ["reset", "focus"], "apply": "Drop one 'should' from today's list that is really someone else's goal." },
+      { "text": "Remembering that you are going to die is the best way I know to avoid the trap of thinking you have something to lose.", "source": "Stanford commencement, 2005", "url": "https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says", "moods": ["go"], "apply": "That scary thing you keep postponing? You have less to lose than you think. Do it." },
+      { "text": "And the only way to do great work is to love what you do.", "source": "Stanford commencement, 2005", "url": "https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says", "moods": ["focus", "opportunity"], "apply": "Spend your best hour today on the part of the work you actually love." },
+      { "text": "Stay Hungry. Stay Foolish.", "source": "Stanford commencement, 2005", "url": "https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says", "moods": ["go", "opportunity"], "apply": "Ask the naive question in the meeting. Try the thing that seems a little foolish." }
+    ]
+  }
+]
