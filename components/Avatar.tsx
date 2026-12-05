@@ -3,6 +3,7 @@
 import { useState } from "react";
 import credits from "@/data/photos.json";
 import type { Advisor } from "@/lib/advisors";
+import { useDesign } from "@/lib/useDesign";
 
 type Credit = { artist: string; license: string; licenseUrl: string; source: string };
 const CREDITS = credits as Record<string, Credit>;
@@ -12,7 +13,8 @@ declare global {
   var __FS_PHOTOS: Record<string, string> | undefined;
 }
 
-export function photoSrc(id: string): string {
+export function photoSrc(id: string, pixel = false): string {
+  if (pixel) return globalThis.__FS_PHOTOS?.[`${id}@px`] ?? `/advisors/pixel/${id}.png`;
   return globalThis.__FS_PHOTOS?.[id] ?? `/advisors/${id}.jpg`;
 }
 
@@ -31,6 +33,8 @@ export default function Avatar({
   eager?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
+  // The Pixel design swaps every headshot for a 32×32 8-bit version.
+  const pixel = useDesign() === "pixel";
   if (failed) {
     return (
       <span className={`badge ${size === "sm" ? "sm" : ""}`} aria-hidden="true">
@@ -40,7 +44,7 @@ export default function Avatar({
   }
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img className={`avatar avatar-${size}`} src={photoSrc(advisor.id)} alt={advisor.name} loading={eager ? "eager" : "lazy"} onError={() => setFailed(true)} />
+    <img className={`avatar avatar-${size} ${pixel ? "is-pixel" : ""}`} src={photoSrc(advisor.id, pixel)} alt={advisor.name} loading={eager ? "eager" : "lazy"} onError={() => setFailed(true)} />
   );
 }
 

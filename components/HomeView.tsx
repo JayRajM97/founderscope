@@ -9,6 +9,7 @@ import { Sign, SIGNS } from "@/lib/zodiac";
 import DesignSwitcher from "./DesignSwitcher";
 import Mascots from "./Mascots";
 import PopupScene from "./PopupScene";
+import PixelCritters from "./PixelCritters";
 import SignIcon from "./SignIcon";
 import Avatar, { photoCredit } from "./Avatar";
 
@@ -34,6 +35,7 @@ export default function HomeView() {
       <section className="hero">
         <Mascots />
         <PopupScene />
+        <PixelCritters />
         <h1>
           Your daily horoscope, <em>read by the people who built Silicon Valley.</em>
         </h1>

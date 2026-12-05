@@ -7,17 +7,18 @@ import ShareBar from "./ShareBar";
 import DesignSwitcher from "./DesignSwitcher";
 import Mascots from "./Mascots";
 import PopupScene from "./PopupScene";
+import PixelCritters from "./PixelCritters";
 import SignIcon from "./SignIcon";
-import { Die, PhotoCredit, SlotPhoto, Spin } from "./Avatar";
-import CouncilTable from "./CouncilTable";
+import { PhotoCredit, SlotPhoto } from "./Avatar";
+import CouncilSpread, { DieTab, SeatSpin } from "./CouncilSpread";
 import { ADVISORS, Advisor, formatBirthday } from "@/lib/advisors";
-import { addDays, CouncilSeat, formatDateKey, getReading, MOOD_LABEL, rolledPatronSeat, rollCandidates } from "@/lib/reading";
+import { addDays, CouncilSeat, formatDateKey, getReading, MOOD_LABEL, rolledSeat, rollCandidates } from "@/lib/reading";
 import { isDateKey, localDateKey } from "@/lib/sky";
 import { Sign, SIGNS, signBySlug } from "@/lib/zodiac";
 
 const CELLS = 16;
 const VIEW_KEY = "fs-council";
-type View = "table" | "cards";
+type View = "spread" | "cards";
 
 function shuffle<T>(list: T[]): T[] {
   const a = [...list];
@@ -45,8 +46,8 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
 
   const reading = useMemo(() => (dateKey ? getReading(sign, dateKey) : null), [sign, dateKey]);
 
-  // Council view: round table (default) or the plain card stack, remembered per browser.
-  const [view, setView] = useState<View>("table");
+  // Council view: tarot spread (default) or the plain card stack, remembered per browser.
+  const [view, setView] = useState<View>("spread");
   useEffect(() => {
     if (localStorage.getItem(VIEW_KEY) === "cards") setView("cards");
   }, []);
@@ -56,22 +57,34 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
       localStorage.setItem(VIEW_KEY, v);
     } catch {}
   }
-  const [active, setActive] = useState(0);
 
-  // Dice: swap the patron for anyone not already at the table. Just for this visit.
-  const [rolledId, setRolledId] = useState<string | null>(null);
-  const [spin, setSpin] = useState<Spin | null>(null);
+  // Dice: swap anyone at the table for someone who isn't. Just for this visit.
+  const [rolled, setRolled] = useState<Record<number, string>>({});
+  const [spin, setSpin] = useState<SeatSpin | null>(null);
   const [face, setFace] = useState(5);
-  const [rolls, setRolls] = useState(0);
+  const [flips, setFlips] = useState<number[]>([0, 0, 0]);
   const winner = useRef<Advisor | null>(null);
 
   const council: CouncilSeat[] = useMemo(() => {
     if (!reading) return [];
-    const rolled = rolledId && ADVISORS.find((a) => a.id === rolledId);
-    return rolled ? [rolledPatronSeat(reading, rolled), ...reading.council.slice(1)] : reading.council;
-  }, [reading, rolledId]);
+    return reading.council.map((seat, i) => {
+      const a = rolled[i] && ADVISORS.find((x) => x.id === rolled[i]);
+      return a ? rolledSeat(reading, i, a) : seat;
+    });
+  }, [reading, rolled]);
+  const originals = reading ? reading.council.map((s) => s.advisor) : [];
 
-  function roll() {
+  function setSeat(i: number, id: string | null) {
+    setRolled((r) => {
+      const next = { ...r };
+      if (id) next[i] = id;
+      else delete next[i];
+      return next;
+    });
+    setFlips((f) => f.map((n, j) => (j === i ? n + 1 : n)));
+  }
+
+  function roll(i: number) {
     if (!reading || spin) return;
     const pool = rollCandidates(council);
     const pick = pool[Math.floor(Math.random() * pool.length)];
@@ -79,23 +92,17 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
     // A long reel of faces whirls past before landing on the winner.
     const filler = [...shuffle(others), ...shuffle(others)].slice(0, 16);
     winner.current = pick;
-    setActive(0);
     // One spare face after the winner lets the reel overshoot and settle back.
-    setSpin({ strip: [council[0].advisor, ...filler, pick, filler[0] ?? pick], id: Date.now() });
+    setSpin({ seat: i, strip: [council[i].advisor, ...filler, pick, filler[0] ?? pick], id: Date.now() });
   }
 
   function landed() {
     const w = winner.current;
-    if (!w || !reading) return;
-    setRolledId(w.id === reading.council[0].advisor.id ? null : w.id);
-    setRolls((n) => n + 1);
+    if (!w || !reading || !spin) return;
+    const i = spin.seat;
+    setSeat(i, w.id === reading.council[i].advisor.id ? null : w.id);
     setSpin(null);
     if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.([10, 40, 20]);
-  }
-
-  function resetPatron() {
-    setRolledId(null);
-    setRolls((n) => n + 1);
   }
 
   // The die tumbles through faces while the reel spins.
@@ -104,6 +111,7 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
     const t = setInterval(() => setFace(1 + Math.floor(Math.random() * 6)), 90);
     return () => clearInterval(t);
   }, [spin]);
+
   const isOld = !!(dateKey && today && dateKey !== today);
   const revealed = skip || rowsDone >= 4;
 
@@ -111,10 +119,9 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
     if (!today || next > today) return;
     setRowsDone(0);
     setDateKey(next);
-    setRolledId(null);
-    setRolls(0);
+    setRolled({});
+    setFlips([0, 0, 0]);
     setSpin(null);
-    setActive(0);
     // Keep the address shareable on the real site (?d= for past days, clean URL for today).
     if (location.pathname === `/${slug}`) {
       history.replaceState(null, "", next === today ? `/${slug}` : `/${slug}?d=${next}`);
@@ -183,8 +190,8 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
                 <SplitFlap
                   text={seat.advisor.short}
                   cells={CELLS}
-                  delay={i === 0 && rolls > 0 ? 0 : 500 + i * 650}
-                  skip={skip && !(i === 0 && rolls > 0)}
+                  delay={flips[i] > 0 ? 0 : 500 + i * 650}
+                  skip={skip && !flips[i]}
                   onDone={done}
                 />
               </div>
@@ -210,6 +217,7 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
           <section className="forecast">
             <Mascots variant="small" />
             <PopupScene variant="small" />
+            <PixelCritters variant="small" />
             <p className="kicker">
               {reading.sky.moonPhaseEmoji} {reading.sky.moonPhaseName} · Moon in {reading.sky.moonSign.name}
               {reading.sky.mercuryRetrograde ? " · ☿ Retrograde" : ""}
@@ -234,8 +242,8 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
             <div className="council-head">
               <h2 className="section-title">What your council says</h2>
               <div className="view-toggle" role="group" aria-label="Council view">
-                <button type="button" aria-pressed={view === "table"} onClick={() => chooseView("table")}>
-                  Round table
+                <button type="button" aria-pressed={view === "spread"} onClick={() => chooseView("spread")}>
+                  Tarot
                 </button>
                 <button type="button" aria-pressed={view === "cards"} onClick={() => chooseView("cards")}>
                   Cards
@@ -243,58 +251,36 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
               </div>
             </div>
 
-            {view === "table" ? (
-              <>
-                <CouncilTable
-                  key={reading.dateKey}
-                  council={council}
-                  sign={sign}
-                  dateLabel={formatDateKey(reading.dateKey, { month: "short", day: "numeric" })}
-                  play={revealed}
-                  active={active}
-                  onPick={setActive}
-                  spin={spin}
-                  face={face}
-                  onRoll={roll}
-                  onLanded={landed}
-                />
-                <p className="rt-hint">Tap a seat to hear from them.</p>
-                <SeatCard
-                  key={council[active].advisor.id}
-                  seat={council[active]}
-                  sign={sign}
-                  isOld={isOld}
-                  rolling={active === 0 && !!spin}
-                  onReset={resetPatron}
-                  original={reading.council[0].advisor}
-                  className="speaking"
-                />
-                <div className="rt-next">
-                  <button type="button" className="linklike" onClick={() => setActive((active + 1) % council.length)}>
-                    Next voice: {council[(active + 1) % council.length].advisor.name} →
-                  </button>
-                </div>
-              </>
+            {view === "spread" ? (
+              <CouncilSpread
+                key={reading.dateKey}
+                council={council}
+                originals={originals}
+                sign={sign}
+                isOld={isOld}
+                play={revealed}
+                spin={spin}
+                face={face}
+                flips={flips}
+                onRoll={roll}
+                onLanded={landed}
+                onReset={(i) => setSeat(i, null)}
+              />
             ) : (
               council.map((seat, i) => (
                 <SeatCard
-                  key={i === 0 ? `p-${seat.advisor.id}` : seat.advisor.id}
+                  key={i}
                   seat={seat}
+                  index={i}
                   sign={sign}
                   isOld={isOld}
-                  rolling={i === 0 && !!spin}
-                  onReset={resetPatron}
-                  original={reading.council[0].advisor}
-                  className={seat.rolled ? "just-landed" : ""}
-                  photo={i === 0 ? <SlotPhoto advisor={seat.advisor} spin={spin} onLanded={landed} /> : undefined}
-                  roll={
-                    i === 0 ? (
-                      <button type="button" className="roll-btn" onClick={roll} disabled={!!spin} aria-label="Roll the dice for a new patron">
-                        <Die rolling={!!spin} face={face} />
-                        <span>{spin ? "Rolling" : "New patron"}</span>
-                      </button>
-                    ) : undefined
-                  }
+                  spin={spin}
+                  face={face}
+                  pop={flips[i] > 0}
+                  original={originals[i]}
+                  onRoll={roll}
+                  onLanded={landed}
+                  onReset={() => setSeat(i, null)}
                 />
               ))
             )}
@@ -342,74 +328,80 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
 
 function SeatCard({
   seat,
+  index,
   sign,
   isOld,
-  rolling,
-  onReset,
+  spin,
+  face,
+  pop,
   original,
-  className = "",
-  photo,
-  roll,
+  onRoll,
+  onLanded,
+  onReset,
 }: {
   seat: CouncilSeat;
+  index: number;
   sign: Sign;
   isOld: boolean;
-  rolling: boolean;
-  onReset: () => void;
+  spin: SeatSpin | null;
+  face: number;
+  pop: boolean;
   original: Advisor;
-  className?: string;
-  photo?: React.ReactNode;
-  roll?: React.ReactNode;
+  onRoll: (i: number) => void;
+  onLanded: () => void;
+  onReset: () => void;
 }) {
-  const label = seat.kind === "guest" ? "Guest" : seat.rolled ? "Rolled patron" : `Patron of ${sign.name}`;
+  const rolling = spin?.seat === index;
+  const label = seat.kind === "guest" ? (seat.rolled ? "Rolled guest" : "Guest") : seat.rolled ? "Rolled patron" : `Patron of ${sign.name}`;
   return (
-    <article className={`seat ${className} ${rolling ? "is-rolling" : ""}`} data-tint={seat.advisor.sign.index % 6}>
-      <div className="seat-head">
-        {photo ?? <SlotPhoto advisor={seat.advisor} spin={null} />}
-        <div className="seat-id">
-          <div className="seat-name">
-            {rolling ? "Rolling…" : seat.advisor.name}
-            <span className={`seat-kind ${seat.kind}`}>{label}</span>
+    <div className="seat-wrap">
+      <DieTab seat={seat} index={index} spin={spin} face={face} onRoll={onRoll} />
+      <article
+        key={seat.advisor.id}
+        className={`seat ${pop ? "pop" : ""} ${rolling ? "is-rolling" : ""}`}
+        data-tint={seat.advisor.sign.index % 6}
+      >
+        <div className="seat-head">
+          <SlotPhoto advisor={seat.advisor} spin={rolling ? spin : null} onLanded={onLanded} />
+          <div className="seat-id">
+            <div className="seat-name">
+              {rolling ? "Rolling…" : seat.advisor.name}
+              <span className={`seat-kind ${seat.kind}`}>{label}</span>
+            </div>
+            <div className="seat-meta">
+              {seat.advisor.role} · <SignIcon sign={seat.advisor.sign} /> {seat.advisor.sign.name}, b. {formatBirthday(seat.advisor.born)}
+            </div>
           </div>
-          <div className="seat-meta">
-            {seat.advisor.role} · <SignIcon sign={seat.advisor.sign} /> {seat.advisor.sign.name}, b. {formatBirthday(seat.advisor.born)}
+        </div>
+        {(seat.kind === "guest" || seat.rolled) && (
+          <p className="seat-why">
+            {seat.why}
+            {seat.rolled && (
+              <>
+                {" "}
+                <button type="button" className="linklike" onClick={onReset}>
+                  Bring back {original.name}
+                </button>
+              </>
+            )}
+          </p>
+        )}
+        <div className="seat-body">
+          <blockquote className={`quote ${seat.quote.text.length > 160 ? "long" : ""}`}>
+            <p>“{seat.quote.text}”</p>
+            <footer>
+              <a href={seat.quote.url} target="_blank" rel="noopener noreferrer">
+                {seat.quote.source} ↗
+              </a>
+            </footer>
+          </blockquote>
+          <div className="move">
+            <span className="move-label">{isOld ? "Your move that day" : "Your move today"}</span>
+            <p>{seat.quote.apply}</p>
           </div>
         </div>
-      </div>
-      {roll && (
-        <div className="roll-row">
-          <span>{seat.rolled ? "Roll again, or keep this one." : "Want someone else in the patron's chair?"}</span>
-          {roll}
-        </div>
-      )}
-      {(seat.kind === "guest" || seat.rolled) && (
-        <p className="seat-why">
-          {seat.why}
-          {seat.rolled && (
-            <>
-              {" "}
-              <button type="button" className="linklike" onClick={onReset}>
-                Bring back {original.name}
-              </button>
-            </>
-          )}
-        </p>
-      )}
-      <div className="seat-body">
-        <blockquote className={`quote ${seat.quote.text.length > 160 ? "long" : ""}`}>
-          <p>“{seat.quote.text}”</p>
-          <footer>
-            <a href={seat.quote.url} target="_blank" rel="noopener noreferrer">
-              {seat.quote.source} ↗
-            </a>
-          </footer>
-        </blockquote>
-        <div className="move">
-          <span className="move-label">{isOld ? "Your move that day" : "Your move today"}</span>
-          <p>{seat.quote.apply}</p>
-        </div>
-      </div>
-      <PhotoCredit id={seat.advisor.id} />
-    </article>
+        <PhotoCredit id={seat.advisor.id} />
+      </article>
+    </div>
   );
 }

@@ -6,13 +6,14 @@ export const DESIGNS = [
   { id: "board", label: "Default" },
   { id: "storybook", label: "Storybook" },
   { id: "sunny", label: "Pop-up" },
+  { id: "pixel", label: "Pixel" },
 ] as const;
 
 export type DesignId = (typeof DESIGNS)[number]["id"];
 export const DESIGN_KEY = "fs-design";
 
 /** Runs before first paint (see layout) so the saved design never flashes the wrong theme. */
-export const DESIGN_BOOT_SCRIPT = `try{var d=localStorage.getItem("${DESIGN_KEY}");if(d==="storybook"||d==="sunny")document.documentElement.dataset.design=d}catch(e){}`;
+export const DESIGN_BOOT_SCRIPT = `try{var d=localStorage.getItem("${DESIGN_KEY}");if(d==="storybook"||d==="sunny"||d==="pixel")document.documentElement.dataset.design=d}catch(e){}`;
 
 export default function DesignSwitcher() {
   const [design, setDesign] = useState<DesignId>("board");
