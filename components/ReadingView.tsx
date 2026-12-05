@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import SplitFlap from "./SplitFlap";
 import ShareBar from "./ShareBar";
+import DesignSwitcher from "./DesignSwitcher";
+import Mascots from "./Mascots";
 import { formatBirthday } from "@/lib/advisors";
 import { formatDateKey, getReading, MOOD_LABEL } from "@/lib/reading";
 import { isDateKey, localDateKey } from "@/lib/sky";
@@ -27,7 +29,8 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
   const revealed = skip || rowsDone >= 4;
 
   useEffect(() => {
-    if (rowsDone === 4 && typeof navigator !== "undefined") navigator.vibrate?.(15);
+    // Browsers only allow a buzz after the visitor has tapped something.
+    if (rowsDone === 4 && typeof navigator !== "undefined" && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(15);
   }, [rowsDone]);
 
   const done = () => setRowsDone((n) => n + 1);
@@ -38,7 +41,10 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
         <Link href="/" className="brand">
           FOUNDERSCOPE
         </Link>
-        <span className="topbar-date">{dateKey ? formatDateKey(dateKey, { month: "short", day: "numeric", year: "numeric" }) : ""}</span>
+        <div className="topbar-right">
+          <span className="topbar-date">{dateKey ? formatDateKey(dateKey, { month: "short", day: "numeric", year: "numeric" }) : ""}</span>
+          <DesignSwitcher />
+        </div>
       </header>
 
       <section className="board" aria-live="polite">
@@ -81,6 +87,7 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
           )}
 
           <section className="forecast">
+            <Mascots variant="small" />
             <p className="kicker">
               {reading.sky.moonPhaseEmoji} {reading.sky.moonPhaseName} · Moon in {reading.sky.moonSign.name}
               {reading.sky.mercuryRetrograde ? " · ☿ Retrograde" : ""}
@@ -104,7 +111,7 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
           <section className="council">
             <h2 className="section-title">What your council says</h2>
             {reading.council.map((seat) => (
-              <article className="seat" key={seat.advisor.id}>
+              <article className="seat" key={seat.advisor.id} data-tint={seat.advisor.sign.index % 6}>
                 <div className="seat-head">
                   <span className="badge" aria-hidden="true">
                     {seat.advisor.initials}

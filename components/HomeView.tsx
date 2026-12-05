@@ -6,6 +6,8 @@ import { ADVISORS, formatBirthday, patronsOf } from "@/lib/advisors";
 import { formatDateKey } from "@/lib/reading";
 import { getSky, isDateKey, localDateKey, Sky, sunSignForBirthday } from "@/lib/sky";
 import { Sign, SIGNS } from "@/lib/zodiac";
+import DesignSwitcher from "./DesignSwitcher";
+import Mascots from "./Mascots";
 
 export default function HomeView() {
   const [sky, setSky] = useState<Sky | null>(null);
@@ -20,10 +22,14 @@ export default function HomeView() {
     <main className="page">
       <header className="topbar">
         <span className="brand">FOUNDERSCOPE</span>
-        <span className="topbar-date">{sky ? formatDateKey(sky.dateKey, { month: "short", day: "numeric", year: "numeric" }) : ""}</span>
+        <div className="topbar-right">
+          <span className="topbar-date">{sky ? formatDateKey(sky.dateKey, { month: "short", day: "numeric", year: "numeric" }) : ""}</span>
+          <DesignSwitcher />
+        </div>
       </header>
 
       <section className="hero">
+        <Mascots />
         <h1>
           Your daily horoscope, <em>read by the people who built Silicon Valley.</em>
         </h1>
@@ -81,7 +87,7 @@ export default function HomeView() {
           {[...ADVISORS]
             .sort((a, b) => a.sign.index - b.sign.index)
             .map((a) => (
-              <li key={a.id}>
+              <li key={a.id} data-tint={a.sign.index % 6}>
                 <span className="badge sm">{a.initials}</span>
                 <span className="roster-name">{a.name}</span>
                 <span className="roster-sign">

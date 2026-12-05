@@ -711,3 +711,479 @@ a {
   line-height: 1.6;
   color: var(--muted);
 }
+
+/* ---------- design switcher (both designs) ---------- */
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.design-switch select {
+  appearance: none;
+  font: 600 12px var(--font-sans), sans-serif;
+  letter-spacing: 0;
+  color: var(--text);
+  background: var(--panel)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238a8174' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
+    no-repeat right 11px center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 28px 8px 13px;
+  min-height: 34px;
+  cursor: pointer;
+}
+.design-switch select:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .topbar-date {
+    display: none;
+  }
+}
+
+.mascots {
+  display: none;
+}
+
+/* =====================================================================
+   STORYBOOK design
+   VOICE: warm storybook spread, playful but calm
+   IDEA: a picture book page on cream parchment; characters carry the joy, chrome stays quiet
+   PICTURE: hand-drawn mascots + confetti in the hero, paper-white flip tiles
+   COLOUR and TYPE: cream #fbfaf9, ink #121212, flat primary accents; Archivo 500 display + Inter
+   LAYOUT: same column, hairline inset borders instead of shadows, pill buttons
+   ===================================================================== */
+
+[data-design="storybook"] {
+  color-scheme: light;
+  --bg: #fbfaf9;
+  --panel: #ffffff;
+  --panel-2: #f6f4ef;
+  --line: #f2f0ed;
+  --text: #343433;
+  --muted: #7e7e7d;
+  --amber: #ff3e00;
+  --amber-dim: #e5d5c3;
+  --ink: #121212;
+  --body: #474645;
+  --hair: inset 0 0 0 1px #f2f0ed;
+}
+
+[data-design="storybook"] body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ticker */
+[data-design="storybook"] .ticker {
+  background: #f2f0ed;
+  border-bottom: 0;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 12.5px;
+  letter-spacing: -0.01em;
+}
+[data-design="storybook"] .tick {
+  color: var(--muted);
+  border-right-color: #e5d5c3;
+}
+[data-design="storybook"] .tick-sign {
+  color: var(--ink);
+  font-weight: 600;
+}
+[data-design="storybook"] .tick-glyph,
+[data-design="storybook"] .tick-who {
+  color: var(--ink);
+}
+
+/* top bar */
+[data-design="storybook"] .topbar {
+  font-family: var(--font-sans), sans-serif;
+  letter-spacing: -0.01em;
+  font-size: 13px;
+}
+[data-design="storybook"] .brand {
+  font-family: var(--font-display), sans-serif;
+  font-stretch: 85%;
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+[data-design="storybook"] .topbar-date {
+  letter-spacing: -0.01em;
+}
+[data-design="storybook"] .design-switch select {
+  background-color: var(--ink);
+  color: #fbfaf9;
+  border-color: var(--ink);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23fbfaf9' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+[data-design="storybook"] .design-switch select:focus-visible {
+  outline-color: #0086fc;
+}
+
+/* mascots */
+[data-design="storybook"] .mascots {
+  display: block;
+}
+[data-design="storybook"] .mascots svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+[data-design="storybook"] .mascots-hero {
+  margin: 4px -8px 18px;
+}
+[data-design="storybook"] .mascots-small {
+  max-width: 340px;
+  margin: 0 0 10px -6px;
+}
+
+/* headings */
+[data-design="storybook"] .hero h1,
+[data-design="storybook"] .headline {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 500;
+  font-stretch: 82%;
+  color: var(--ink);
+  letter-spacing: -0.031em;
+  line-height: 1.06;
+}
+[data-design="storybook"] .hero h1 {
+  font-size: clamp(38px, 8vw, 64px);
+  text-wrap: balance;
+}
+[data-design="storybook"] .headline {
+  font-size: clamp(32px, 6.5vw, 44px);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+[data-design="storybook"] .hero h1 em {
+  font-style: normal;
+  color: var(--ink);
+  background: linear-gradient(transparent 62%, rgba(255, 187, 38, 0.55) 62%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+[data-design="storybook"] .lede,
+[data-design="storybook"] .horoscope,
+[data-design="storybook"] .apply {
+  color: var(--body);
+  letter-spacing: -0.013em;
+}
+[data-design="storybook"] .lede strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+[data-design="storybook"] .sky-line,
+[data-design="storybook"] .kicker {
+  font-family: var(--font-sans), sans-serif;
+  letter-spacing: -0.01em;
+}
+[data-design="storybook"] .sky-line {
+  background: #f6f4ef;
+  border: 0;
+  color: var(--body);
+}
+[data-design="storybook"] .retro {
+  color: #ff2b3a;
+}
+[data-design="storybook"] .section-title {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -0.019em;
+  text-transform: none;
+  color: var(--ink);
+  margin-top: 56px;
+}
+
+/* sign tiles */
+[data-design="storybook"] .sign-tile,
+[data-design="storybook"] .seat,
+[data-design="storybook"] .stat,
+[data-design="storybook"] .roster li {
+  background: #fff;
+  border: 0;
+  box-shadow: var(--hair);
+  border-radius: 10px;
+}
+[data-design="storybook"] .sign-tile:hover,
+[data-design="storybook"] .sign-tile:focus-visible {
+  background: #fff;
+  box-shadow:
+    inset 0 0 0 1px #e5d5c3,
+    0 1px 6px rgba(0, 0, 0, 0.04);
+}
+[data-design="storybook"] .sign-glyph {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 40px;
+  font-size: 22px;
+  color: var(--ink);
+  background: #64c6ff;
+}
+[data-design="storybook"] .sign-tile:nth-child(6n + 2) .sign-glyph { background: #ffcd6c; }
+[data-design="storybook"] .sign-tile:nth-child(6n + 3) .sign-glyph { background: #00c978; }
+[data-design="storybook"] .sign-tile:nth-child(6n + 4) .sign-glyph { background: #ff58ae; }
+[data-design="storybook"] .sign-tile:nth-child(6n + 5) .sign-glyph { background: #ffbb26; }
+[data-design="storybook"] .sign-tile:nth-child(6n + 6) .sign-glyph { background: #c9a6ff; }
+[data-design="storybook"] .sign-name {
+  color: var(--ink);
+  font-weight: 500;
+  margin-top: 10px;
+}
+[data-design="storybook"] .sign-patron {
+  font-family: var(--font-sans), sans-serif;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  font-size: 12px;
+  color: #ff3e00;
+}
+
+/* birthday finder */
+[data-design="storybook"] .finder {
+  border: 0;
+  background: #f6f4ef;
+  border-radius: 10px;
+}
+[data-design="storybook"] .finder label {
+  color: var(--ink);
+  font-weight: 500;
+}
+[data-design="storybook"] .finder input {
+  background: #fff;
+  border: 0;
+  box-shadow: var(--hair);
+  color: var(--ink);
+  color-scheme: light;
+  font-size: 16px;
+}
+
+/* badges: flat filled circles in the accent palette */
+[data-design="storybook"] .badge {
+  border-radius: 40px;
+  background: #64c6ff;
+  color: var(--ink);
+}
+[data-design="storybook"] [data-tint="1"] .badge { background: #ffcd6c; }
+[data-design="storybook"] [data-tint="2"] .badge { background: #00c978; }
+[data-design="storybook"] [data-tint="3"] .badge { background: #ff58ae; }
+[data-design="storybook"] [data-tint="4"] .badge { background: #ffbb26; }
+[data-design="storybook"] [data-tint="5"] .badge { background: #c9a6ff; }
+[data-design="storybook"] .roster-name,
+[data-design="storybook"] .seat-name {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* board: paper tiles instead of black flaps */
+[data-design="storybook"] .board {
+  background: #fff;
+  border: 0;
+  box-shadow: var(--hair);
+  border-radius: 10px;
+}
+[data-design="storybook"] .board-head,
+[data-design="storybook"] .row-label {
+  font-family: var(--font-sans), sans-serif;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+[data-design="storybook"] .board-head {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+}
+[data-design="storybook"] .row-label {
+  font-size: 11px;
+  font-weight: 500;
+}
+[data-design="storybook"] .board-glyph {
+  color: var(--ink);
+}
+[data-design="storybook"] .skip {
+  border: 0;
+  background: #f6f4ef;
+  color: var(--ink);
+  font-family: var(--font-sans), sans-serif;
+  font-weight: 600;
+}
+[data-design="storybook"] .flap {
+  background: #f6f4ef;
+  box-shadow: inset 0 0 0 1px #ece6dc;
+  border-radius: 6px;
+}
+[data-design="storybook"] .flap::after {
+  background: rgba(229, 213, 195, 0.9);
+}
+[data-design="storybook"] .flap-char {
+  font-family: var(--font-display), sans-serif;
+  font-stretch: 85%;
+  font-weight: 600;
+}
+[data-design="storybook"] .tone-cream .flap-char {
+  color: var(--ink);
+}
+[data-design="storybook"] .tone-amber .flap {
+  background: #fff3d6;
+  box-shadow: inset 0 0 0 1px #ffe1a3;
+}
+[data-design="storybook"] .tone-amber .flap-char {
+  color: #ff3e00;
+}
+
+/* forecast */
+[data-design="storybook"] .pill {
+  border: 0;
+  color: var(--ink);
+  font-family: var(--font-sans), sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 12px;
+}
+[data-design="storybook"] .pill.mood-caution { background: #ffbb26; }
+[data-design="storybook"] .pill.mood-opportunity { background: #64c6ff; }
+[data-design="storybook"] .pill.mood-go { background: #00ca48; }
+[data-design="storybook"] .pill.mood-focus { background: #ffcd6c; }
+[data-design="storybook"] .pill.mood-people { background: #ff9fd0; }
+[data-design="storybook"] .pill.mood-reset { background: #f2f0ed; }
+[data-design="storybook"] .tick-mood { color: var(--body); }
+[data-design="storybook"] .energy i {
+  background: #f2f0ed;
+  border-radius: 9999px;
+}
+[data-design="storybook"] .energy i.on {
+  background: #ffbb26;
+}
+[data-design="storybook"] .notice {
+  background: #fff3d6;
+  border: 0;
+  color: var(--ink);
+}
+[data-design="storybook"] .notice a {
+  color: #ff3e00;
+}
+
+/* council cards */
+[data-design="storybook"] .seat {
+  padding: 28px;
+}
+[data-design="storybook"] .seat-kind {
+  font-family: var(--font-sans), sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 9999px;
+  padding: 3px 9px;
+  background: #f2f0ed;
+  color: var(--body);
+}
+[data-design="storybook"] .seat-kind.patron {
+  background: #00ca48;
+  color: var(--ink);
+}
+[data-design="storybook"] .seat-meta,
+[data-design="storybook"] .roster-sign {
+  color: var(--muted);
+}
+[data-design="storybook"] .seat-why {
+  font-style: normal;
+  color: var(--body);
+}
+[data-design="storybook"] .quote {
+  border-left: 0;
+  padding: 0;
+}
+[data-design="storybook"] .quote p {
+  font-family: var(--font-sans), sans-serif;
+  font-weight: 500;
+  font-size: 21px;
+  line-height: 1.32;
+  letter-spacing: -0.019em;
+  color: var(--ink);
+}
+[data-design="storybook"] .quote.long p {
+  font-size: 18px;
+}
+[data-design="storybook"] .quote a {
+  color: #ff3e00;
+  border-bottom: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+[data-design="storybook"] .apply {
+  background: #f6f4ef;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+[data-design="storybook"] .apply span {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* stats */
+[data-design="storybook"] .stat-label {
+  font-family: var(--font-sans), sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12px;
+}
+[data-design="storybook"] .stat-value {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* buttons: dark pill + sand pill only */
+[data-design="storybook"] .btn {
+  background: #f6f4ef;
+  border: 0;
+  color: var(--ink);
+  border-radius: 32px;
+}
+[data-design="storybook"] .btn:hover {
+  background: #efebe3;
+}
+[data-design="storybook"] .btn-primary {
+  background: var(--ink);
+  color: #fbfaf9;
+}
+[data-design="storybook"] .btn-primary:hover {
+  background: #2a2a29;
+}
+
+[data-design="storybook"] .other-signs a {
+  border: 0;
+  background: #f6f4ef;
+  color: var(--body);
+}
+[data-design="storybook"] .other-signs a:hover {
+  color: var(--ink);
+  background: #efebe3;
+}
+[data-design="storybook"] .footer {
+  border-top: 0;
+  color: var(--muted);
+}
+[data-design="storybook"] .footer a {
+  color: #0086fc;
+}
