@@ -9,6 +9,8 @@ import { Sign, SIGNS } from "@/lib/zodiac";
 import DesignSwitcher from "./DesignSwitcher";
 import Mascots from "./Mascots";
 import PopupScene from "./PopupScene";
+import SignIcon from "./SignIcon";
+import Avatar, { photoCredit } from "./Avatar";
 
 export default function HomeView() {
   const [sky, setSky] = useState<Sky | null>(null);
@@ -58,7 +60,9 @@ export default function HomeView() {
         <div className="sign-grid">
           {SIGNS.map((s) => (
             <Link key={s.slug} href={`/${s.slug}`} className="sign-tile">
-              <span className="sign-glyph">{s.glyph}</span>
+              <span className="sign-glyph">
+                <SignIcon sign={s} />
+              </span>
               <span className="sign-name">{s.name}</span>
               <span className="sign-dates">{s.dates}</span>
               <span className="sign-patron">{patronsOf(s).map((p) => p.name.split(" ").at(-1)).join(" · ")}</span>
@@ -72,7 +76,7 @@ export default function HomeView() {
             <input id="bday" type="date" value={birthday} min="1900-01-01" max="2030-12-31" onChange={(e) => setBirthday(e.target.value)} />
             {found && (
               <Link href={`/${found.slug}`} className="btn btn-primary">
-                You&apos;re a {found.name} {found.glyph} →
+                You&apos;re a {found.name} <SignIcon sign={found} /> →
               </Link>
             )}
           </div>
@@ -90,14 +94,39 @@ export default function HomeView() {
             .sort((a, b) => a.sign.index - b.sign.index)
             .map((a) => (
               <li key={a.id} data-tint={a.sign.index % 6}>
-                <span className="badge sm">{a.initials}</span>
+                <Avatar advisor={a} size="sm" />
                 <span className="roster-name">{a.name}</span>
                 <span className="roster-sign">
-                  {a.sign.glyph} {a.sign.name} · {formatBirthday(a.born)}
+                  <SignIcon sign={a.sign} /> {a.sign.name} · {formatBirthday(a.born)}
                 </span>
               </li>
             ))}
         </ul>
+        <details className="credits">
+          <summary>Photo credits</summary>
+          <ul>
+            {ADVISORS.map((a) => {
+              const c = photoCredit(a.id);
+              return c ? (
+                <li key={a.id}>
+                  {a.name}:{" "}
+                  <a href={c.source} target="_blank" rel="noopener noreferrer">
+                    {c.artist}
+                  </a>
+                  ,{" "}
+                  {c.licenseUrl ? (
+                    <a href={c.licenseUrl} target="_blank" rel="noopener noreferrer">
+                      {c.license}
+                    </a>
+                  ) : (
+                    c.license
+                  )}
+                  , via Wikimedia Commons (cropped)
+                </li>
+              ) : null;
+            })}
+          </ul>
+        </details>
       </section>
     </main>
   );

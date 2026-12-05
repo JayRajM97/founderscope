@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getAllReadings, MOOD_LABEL, Reading } from "@/lib/reading";
 import { localDateKey } from "@/lib/sky";
+import SignIcon from "./SignIcon";
 
 /** Stock-ticker strip: every sign's mood and patron for today. */
 export default function Ticker() {
@@ -17,7 +18,7 @@ export default function Ticker() {
   const row = (dup: boolean) =>
     items.map((r) => (
       <Link key={(dup ? "b" : "a") + r.sign.slug} href={`/${r.sign.slug}`} className="tick" tabIndex={dup ? -1 : 0}>
-        <span className="tick-glyph">{r.sign.glyph}</span>
+        <SignIcon sign={r.sign} className="tick-glyph" />
         <span className="tick-sign">{r.sign.name.toUpperCase()}</span>
         <span className={`tick-mood mood-${r.mood}`}>
           {r.energy >= 4 ? "▲" : r.energy <= 2 ? "▼" : "◆"} {MOOD_LABEL[r.mood]}
