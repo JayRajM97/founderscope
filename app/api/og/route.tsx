@@ -8,10 +8,10 @@ import { signBySlug } from "@/lib/zodiac";
 
 export const runtime = "nodejs";
 
-const BG = "#0b0a09";
-const AMBER = "#ffb238";
-const CREAM = "#f3ece0";
-const MUTED = "#8a8174";
+const BG = "#fbfaf9";
+const AMBER = "#ff3e00";
+const CREAM = "#121212";
+const MUTED = "#7e7e7d";
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
@@ -53,47 +53,59 @@ export async function GET(req: Request) {
   const out = { ...size, headers: { ...headers } as Record<string, string> };
   if (searchParams.get("download")) out.headers["Content-Disposition"] = `attachment; filename="founderscope-${sign.slug}-${dateKey}.png"`;
 
+  const PAPER = "#fbfaf9";
+  const INK = "#121212";
+  const BODY = "#474645";
+  const GREY = "#7e7e7d";
+  const MOOD_BG: Record<string, string> = { caution: "#ffbb26", opportunity: "#64c6ff", go: "#00ca48", focus: "#ffcd6c", people: "#ff9fd0", reset: "#f2f0ed" };
+  const RINGS = ["#ffbb26", "#64c6ff", "#ff58ae"];
+
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", background: BG, display: "flex", padding: "52px 64px", gap: 48 }}>
+      <div style={{ width: "100%", height: "100%", background: PAPER, display: "flex", padding: "48px 48px 48px 64px", gap: 44 }}>
         <div style={{ flex: 1, display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", gap: 18, color: MUTED, fontSize: 22, letterSpacing: 4 }}>
-            <span style={{ color: AMBER }}>FOUNDERSCOPE</span>
-            <span>{formatDateKey(dateKey, { weekday: "short", month: "short", day: "numeric" }).toUpperCase()}</span>
+          <div style={{ display: "flex", gap: 14, fontSize: 18 }}>
+            <span style={{ color: INK, fontWeight: 700, letterSpacing: 1 }}>FOUNDERSCOPE</span>
+            <span style={{ color: GREY }}>{`·  ${formatDateKey(dateKey, { weekday: "long", month: "long", day: "numeric" })}`}</span>
           </div>
-          <div style={{ display: "flex", color: AMBER, fontSize: 30, marginTop: 34, letterSpacing: 2 }}>{`${sign.name.toUpperCase()} · ${MOOD_LABEL[r.mood].toUpperCase()}`}</div>
-          <div style={{ display: "flex", color: CREAM, fontSize: 60, lineHeight: 1.05, marginTop: 14 }}>{`${r.verdict}.`}</div>
-          <div style={{ display: "flex", color: MUTED, fontSize: 24, lineHeight: 1.35, marginTop: 16 }}>{`Because ${r.because}.`}</div>
+          <div style={{ display: "flex", marginTop: 26 }}>
+            <div style={{ display: "flex", background: MOOD_BG[r.mood], color: INK, fontSize: 22, padding: "8px 18px", borderRadius: 999 }}>
+              {`${sign.name} · ${MOOD_LABEL[r.mood]}`}
+            </div>
+          </div>
+          <div style={{ display: "flex", color: INK, fontSize: 62, lineHeight: 1.05, marginTop: 22, letterSpacing: -1.5 }}>{`${r.verdict}.`}</div>
+          <div style={{ display: "flex", color: BODY, fontSize: 24, lineHeight: 1.4, marginTop: 14 }}>{`Because ${r.because}.`}</div>
           {lead && (
-            <div style={{ display: "flex", flexDirection: "column", marginTop: "auto", borderLeft: `4px solid ${AMBER}`, paddingLeft: 20 }}>
-              <div style={{ display: "flex", color: CREAM, fontSize: 24, lineHeight: 1.35 }}>{`“${lead.quote.text}”`}</div>
-              <div style={{ display: "flex", color: MUTED, fontSize: 20, marginTop: 8 }}>{`— ${lead.advisor.name}`}</div>
+            <div style={{ display: "flex", flexDirection: "column", marginTop: "auto", background: "#fff4d6", borderRadius: 18, padding: "20px 24px" }}>
+              <div style={{ display: "flex", color: INK, fontSize: 22, lineHeight: 1.35 }}>{`“${lead.quote.text}”`}</div>
+              <div style={{ display: "flex", color: BODY, fontSize: 17, marginTop: 8 }}>{`— ${lead.advisor.name}`}</div>
             </div>
           )}
         </div>
-        <div style={{ width: 330, display: "flex", flexDirection: "column", background: "#141210", borderRadius: 24, padding: 28 }}>
-          <div style={{ display: "flex", color: MUTED, fontSize: 18, letterSpacing: 4 }}>THE COUNCIL</div>
+        <div style={{ width: 380, display: "flex", flexDirection: "column", background: "#fff", border: "2px solid #f2f0ed", borderRadius: 24, padding: 28 }}>
+          <div style={{ display: "flex", color: INK, fontSize: 22 }}>{council.some((c) => c.rolled) ? "My rolled council" : "My council"}</div>
           {council.map((seat, i) => (
-            <div key={seat.advisor.id} style={{ display: "flex", alignItems: "center", gap: 16, marginTop: i === 0 ? 22 : 18 }}>
+            <div key={seat.advisor.id} style={{ display: "flex", alignItems: "center", gap: 20, marginTop: i === 0 ? 24 : 30 }}>
               {photos[i] ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={photos[i]!}
                   width={88}
                   height={88}
-                  style={{ borderRadius: 999, border: `3px solid ${i === 0 ? AMBER : "#2a2622"}`, objectFit: "cover" }}
+                  style={{ borderRadius: 999, border: `4px solid ${RINGS[i]}`, objectFit: "cover" }}
                   alt=""
                 />
               ) : (
-                <div style={{ width: 88, height: 88, borderRadius: 999, background: "#2a2622", display: "flex" }} />
+                <div style={{ width: 88, height: 88, borderRadius: 999, background: "#f2f0ed", display: "flex" }} />
               )}
               <div style={{ display: "flex", flexDirection: "column" }}>
-                <div style={{ display: "flex", color: i === 0 ? AMBER : MUTED, fontSize: 16, letterSpacing: 3 }}>{i === 0 ? "PATRON" : `GUEST ${i}`}</div>
-                <div style={{ display: "flex", color: CREAM, fontSize: 26, marginTop: 4 }}>{seat.advisor.name}</div>
+                <div style={{ display: "flex", color: "#ff3e00", fontSize: 14, letterSpacing: 1.5 }}>{i === 0 ? "PATRON" : `GUEST ${i}`}</div>
+                <div style={{ display: "flex", color: INK, fontSize: 25, marginTop: 4 }}>{seat.advisor.name}</div>
+                <div style={{ display: "flex", color: GREY, fontSize: 16, marginTop: 2 }}>{seat.advisor.role}</div>
               </div>
             </div>
           ))}
-          <div style={{ display: "flex", color: MUTED, fontSize: 17, marginTop: "auto" }}>{`${origin.replace(/^https?:\/\//, "")}/${sign.slug}`}</div>
+          <div style={{ display: "flex", color: GREY, fontSize: 16, marginTop: "auto" }}>{`${origin.replace(/^https?:\/\//, "")}/${sign.slug}`}</div>
         </div>
       </div>
     ),

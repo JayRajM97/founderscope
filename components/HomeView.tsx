@@ -94,9 +94,30 @@ export default function HomeView() {
 
       <section aria-labelledby="council">
         <h2 id="council" className="section-title">
-          The council
+          How the council works
         </h2>
-        <p className="muted">Each sign has a patron born under it. Two guests join every day, chosen by what the sky says.</p>
+        <p className="muted">
+          Every reading comes with a council of three tech founders. Each one brings a <strong>real quote</strong>, linked to where they
+          said it, and a small move you can make that day.
+        </p>
+        <ul className="council-key">
+          <li>
+            <b>Patron</b>
+            <span>Born under your sign. Sits on your council every day.</span>
+          </li>
+          <li>
+            <b>Guest 1</b>
+            <span>Picked for the day&apos;s main mood, read from where the Moon is.</span>
+          </li>
+          <li>
+            <b>Guest 2</b>
+            <span>Picked for the day&apos;s second mood, so you hear a different angle.</span>
+          </li>
+        </ul>
+        <p className="muted council-dice">
+          Not feeling the lineup? Hit <b>🎲 Reroll</b> on your reading and three new founders take the seats.
+        </p>
+        <p className="muted">The full roster:</p>
         <ul className="roster">
           {[...ADVISORS]
             .sort((a, b) => a.sign.index - b.sign.index)

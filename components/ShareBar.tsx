@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { CouncilSeat, formatDateKey, Reading } from "@/lib/reading";
+import { drawShareImage } from "@/lib/shareImage";
+import { photoSrc } from "./Avatar";
 
 const ICONS = {
   x: "M4 4l16 16M20 4 4 20",
@@ -26,7 +28,7 @@ function Icon({ d }: { d: string }) {
  */
 export default function ShareBar({ reading, council }: { reading: Reading; council: CouncilSeat[] }) {
   const [done, setDone] = useState<string | null>(null);
-  const [imgOk, setImgOk] = useState(true);
+  const [image, setImage] = useState<{ blob: Blob; url: string } | null>(null);
   const [canNative, setCanNative] = useState(false);
   const [origin, setOrigin] = useState("");
   const { sign, dateKey } = reading;
@@ -37,8 +39,31 @@ export default function ShareBar({ reading, council }: { reading: Reading; counc
   }, []);
 
   const url = origin ? `${origin}/${sign.slug}?d=${dateKey}` : "";
-  const rolledIds = council.some((c) => c.rolled) ? `&c=${council.map((c) => c.advisor.id).join(",")}` : "";
-  const img = `/api/og?sign=${sign.slug}&d=${dateKey}${rolledIds}`;
+  const councilKey = council.map((c) => c.advisor.id).join(",");
+
+  // Redraw the card whenever the council changes (a reroll shows up in the image too).
+  useEffect(() => {
+    if (!origin) return;
+    let alive = true;
+    drawShareImage(reading, council, (id) => photoSrc(id), origin.replace(/^https?:\/\//, "").replace(/^null$/, "founderscope"))
+      .then(
+        (blob) =>
+          new Promise<void>((done) => {
+            // A data URL (not blob:) so the image also shows inside sandboxed previews.
+            const fr = new FileReader();
+            fr.onload = () => {
+              if (alive) setImage({ blob, url: String(fr.result) });
+              done();
+            };
+            fr.readAsDataURL(blob);
+          }),
+      )
+      .catch(() => alive && setImage(null));
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [origin, reading.dateKey, sign.slug, councilKey]);
 
   const names = council.map((c) => c.advisor.name);
   const lead = council.find((c) => c.quote.text.length <= 110);
@@ -65,30 +90,23 @@ export default function ShareBar({ reading, council }: { reading: Reading; counc
     }
   }
 
-  async function imageFile() {
-    const res = await fetch(img);
-    if (!res.ok) throw new Error("image");
-    const blob = await res.blob();
-    return new File([blob], `founderscope-${sign.slug}-${dateKey}.png`, { type: "image/png" });
+  function imageFile() {
+    return image ? new File([image.blob], `founderscope-${sign.slug}-${dateKey}.png`, { type: "image/png" }) : null;
   }
 
-  async function download() {
-    try {
-      const file = await imageFile();
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(file);
-      a.download = file.name;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-      flash("image");
-    } catch {
-      window.open(img, "_blank");
-    }
+  function download() {
+    const file = imageFile();
+    if (!file || !image) return;
+    const a = document.createElement("a");
+    a.href = image.url;
+    a.download = file.name;
+    a.click();
+    flash("image");
   }
 
   async function nativeShare() {
     try {
-      const file = imgOk ? await imageFile().catch(() => null) : null;
+      const file = imageFile();
       if (file && navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], text: post, url });
       else await navigator.share({ title: `Founderscope: ${sign.name}`, text: post, url });
     } catch {
@@ -107,11 +125,16 @@ export default function ShareBar({ reading, council }: { reading: Reading; counc
       </p>
 
       <div className="share-preview">
-        {imgOk && (
+        {image ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img className="share-image" src={img} alt={`Share image: ${sign.name}, ${reading.verdict}`} onError={() => setImgOk(false)} />
+          <img className="share-image" src={image.url} alt={`Share image: ${sign.name}, ${reading.verdict}`} />
+        ) : (
+          <div className="share-image share-image-loading" aria-hidden="true" />
         )}
-        <pre className="share-text">{post}</pre>
+        <details className="share-text-wrap">
+          <summary>Preview the post text</summary>
+          <pre className="share-text">{post}</pre>
+        </details>
       </div>
 
       <div className="share-actions">
@@ -127,7 +150,7 @@ export default function ShareBar({ reading, council }: { reading: Reading; counc
         <button type="button" className="btn share-btn" onClick={() => copy("link")}>
           <Icon d={ICONS.link} /> {done === "link" ? "Link copied ✓" : "Copy link"}
         </button>
-        {imgOk && (
+        {image && (
           <button type="button" className="btn share-btn" onClick={download}>
             <Icon d={ICONS.image} /> {done === "image" ? "Saved ✓" : "Download image"}
           </button>

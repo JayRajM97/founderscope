@@ -3274,7 +3274,6 @@ a {
 }
 
 /* ===================== Council intro + shared reroll ===================== */
-.council-lede,
 .share-lede,
 .other-lede {
   margin: -4px 0 14px;
@@ -3282,9 +3281,7 @@ a {
   line-height: 1.5;
   color: var(--muted);
 }
-.council-lede strong {
-  color: var(--text);
-}
+
 .council-key {
   list-style: none;
   margin: 0 0 14px;
@@ -3315,71 +3312,13 @@ a {
   text-transform: uppercase;
   color: var(--amber);
 }
-.reroll-bar {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 12px 14px;
-  align-items: center;
-  margin-bottom: 16px;
-  padding: 16px;
-  background: var(--panel-2);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-}
-@media (min-width: 640px) {
-  .reroll-bar {
-    grid-template-columns: auto 1fr auto;
-  }
-}
-.reroll-die {
-  width: 46px;
-  height: 46px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  background: var(--amber);
-  color: var(--bg);
-  align-self: start;
-}
-.reroll-die .die {
-  width: 28px;
-  height: 28px;
-}
-.reroll-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  font-size: 14px;
-  line-height: 1.45;
-  color: var(--muted);
-}
-.reroll-copy b {
-  font-size: 16px;
-  color: var(--text);
-}
-.reroll-actions {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px 16px;
-}
-@media (min-width: 640px) {
-  .reroll-actions {
-    grid-column: auto;
-    flex-direction: column;
-    align-items: flex-end;
-  }
-}
+
 .reroll-btn {
   white-space: nowrap;
 }
 .reroll-btn:disabled {
   opacity: 0.75;
   cursor: progress;
-}
-.reroll-actions .linklike {
-  font-size: 13px;
 }
 
 /* ===================== Share card ===================== */
@@ -3477,20 +3416,14 @@ a {
 }
 
 /* storybook */
-[data-design="storybook"] .council-lede,
 [data-design="storybook"] .share-lede,
 [data-design="storybook"] .other-lede,
-[data-design="storybook"] .reroll-copy,
 [data-design="storybook"] .council-key li {
   font-family: var(--font-sans), sans-serif;
   color: var(--body);
   letter-spacing: -0.012em;
 }
-[data-design="storybook"] .council-lede strong,
-[data-design="storybook"] .reroll-copy b {
-  color: var(--ink);
-  font-weight: 600;
-}
+
 [data-design="storybook"] .council-key li {
   border: 0;
   background: #fff;
@@ -3503,15 +3436,7 @@ a {
   letter-spacing: 0.02em;
   color: #ff3e00;
 }
-[data-design="storybook"] .reroll-bar {
-  border: 0;
-  background: #fff4d6;
-}
-[data-design="storybook"] .reroll-die {
-  background: #ffbb26;
-  color: #121212;
-  border-radius: 50%;
-}
+
 [data-design="storybook"] .share-image,
 [data-design="storybook"] .share-text {
   border: 0;
@@ -3533,24 +3458,15 @@ a {
 }
 
 /* pop-up */
-[data-design="sunny"] .council-lede,
 [data-design="sunny"] .share-lede,
 [data-design="sunny"] .other-lede,
-[data-design="sunny"] .reroll-copy,
 [data-design="sunny"] .council-key li,
 [data-design="sunny"] .share-text {
   font-family: var(--chrome);
   color: #333;
 }
-[data-design="sunny"] .council-lede strong,
-[data-design="sunny"] .reroll-copy b {
-  color: #333;
-}
-[data-design="sunny"] .reroll-copy b {
-  font: 400 22px var(--pop);
-}
+
 [data-design="sunny"] .council-key li,
-[data-design="sunny"] .reroll-bar,
 [data-design="sunny"] .share-text,
 [data-design="sunny"] .share-image {
   border: 0;
@@ -3562,11 +3478,7 @@ a {
   letter-spacing: 0;
   color: #007fff;
 }
-[data-design="sunny"] .reroll-die {
-  border-radius: 0;
-  background: #333;
-  color: #ffe600;
-}
+
 [data-design="sunny"] .other-mood {
   font-family: var(--chrome);
   letter-spacing: 0;
@@ -3577,21 +3489,13 @@ a {
 }
 
 /* pixel */
-[data-design="pixel"] .council-lede,
 [data-design="pixel"] .share-lede,
 [data-design="pixel"] .other-lede,
-[data-design="pixel"] .reroll-copy,
 [data-design="pixel"] .council-key li {
   font-family: var(--focal);
   color: #383a42;
 }
-[data-design="pixel"] .council-lede strong,
-[data-design="pixel"] .reroll-copy b {
-  color: #000;
-}
-[data-design="pixel"] .reroll-copy b {
-  font: 700 18px var(--focal);
-}
+
 [data-design="pixel"] .council-key li {
   border-color: #e5e7eb;
   border-radius: 12px;
@@ -3601,16 +3505,7 @@ a {
   letter-spacing: 0;
   color: #6120ee;
 }
-[data-design="pixel"] .reroll-bar {
-  background: #f1ffd2;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-}
-[data-design="pixel"] .reroll-die {
-  border-radius: 4px;
-  background: #6120ee;
-  color: #fff;
-}
+
 [data-design="pixel"] .share-image,
 [data-design="pixel"] .share-text {
   border-color: #e5e7eb;
@@ -3674,4 +3569,102 @@ a {
   white-space: normal;
   border-radius: 8px;
   line-height: 1.25;
+}
+
+/* ===================== Council heading with the dice button ===================== */
+.council-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin: 44px 0 14px;
+}
+[data-design] .council-head .section-title,
+.council-head .section-title {
+  margin: 0;
+}
+.council-tools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.council-tools .linklike {
+  font-size: 13px;
+}
+.reroll-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.reroll-btn .die {
+  width: 20px;
+  height: 20px;
+}
+.reroll-btn:disabled {
+  cursor: progress;
+  opacity: 0.8;
+}
+[data-design="storybook"] .council-head {
+  margin-top: 56px;
+}
+[data-design="sunny"] .council-head {
+  margin-top: 52px;
+}
+[data-design="pixel"] .council-head {
+  margin-top: 64px;
+}
+
+/* home: council explainer */
+.council-key + .council-dice {
+  margin-top: 4px;
+}
+.council-dice b {
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* share image placeholder while it draws */
+.share-image-loading {
+  background: linear-gradient(90deg, var(--panel-2), var(--panel), var(--panel-2));
+  background-size: 200% 100%;
+  animation: share-shimmer 1.2s linear infinite;
+}
+@keyframes share-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* share card: image reads as a card, post text folds away */
+.share-preview {
+  grid-template-columns: 1fr !important;
+}
+.share-image {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 10px 30px -12px rgba(0, 0, 0, 0.18);
+}
+[data-design="storybook"] .share-image {
+  box-shadow: 0 0 0 1px #ece8e2, 0 12px 32px -14px rgba(18, 18, 18, 0.22);
+}
+.share-text-wrap > summary {
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--muted);
+  padding: 2px 0;
+}
+.share-text-wrap[open] > summary {
+  margin-bottom: 8px;
+}
+[data-design="storybook"] .share-text-wrap > summary {
+  font-family: var(--font-sans), sans-serif;
+  color: var(--body);
+}
+[data-design="sunny"] .share-text-wrap > summary {
+  font-family: var(--chrome);
+  color: #333;
+}
+[data-design="pixel"] .share-text-wrap > summary {
+  font: 400 13px var(--code);
+  color: #383a42;
 }

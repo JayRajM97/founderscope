@@ -284,6 +284,8 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
             ))}
           </section>
 
+          <ShareBar reading={reading} council={council} />
+
           <details className="explain">
             <summary>
               <span className="explain-summary">
@@ -319,50 +321,26 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
           </details>
 
           <section className="council" aria-labelledby="council-title">
-            <div className="council-intro">
+            <div className="council-head">
               <h2 id="council-title" className="section-title">
                 Your council
               </h2>
-              <p className="council-lede">
-                Three tech founders weigh in on your day. Each one brings a <strong>real quote</strong>, linked to where they said it, and
-                a small move you can make {isOld ? "that day" : "today"}.
-              </p>
-              <ul className="council-key">
-                <li>
-                  <b>Patron</b>
-                  <span>Born under {sign.name}. Sits on your council every day.</span>
-                </li>
-                <li>
-                  <b>Guest 1</b>
-                  <span>Picked for &ldquo;{MOOD_LABEL[reading.council[1]?.mood ?? reading.mood]}&rdquo;, today&apos;s main mood.</span>
-                </li>
-                <li>
-                  <b>Guest 2</b>
-                  <span>Picked for &ldquo;{MOOD_LABEL[reading.council[2]?.mood ?? reading.secondMood]}&rdquo;, the day&apos;s second note.</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className={`reroll-bar ${spin ? "is-rolling" : ""}`}>
-              <span className="reroll-die" aria-hidden="true">
-                <Die rolling={!!spin} face={spin ? face : 5} />
-              </span>
-              <div className="reroll-copy">
-                <b>{anyRolled ? "You rolled a new council" : "Not feeling this lineup?"}</b>
-                <span>
-                  Roll the dice and three new founders take the seats. Their advice still fits {isOld ? "that day's" : "today's"} sky. Only
-                  you see it, and nothing changes for anyone else.
-                </span>
-              </div>
-              <div className="reroll-actions">
-                <button type="button" className="btn btn-primary reroll-btn" onClick={rollCouncil} disabled={!!spin}>
-                  {spin ? "Rolling…" : anyRolled ? "Roll again" : "Reroll the council"}
-                </button>
+              <div className="council-tools">
                 {anyRolled && !spin && (
                   <button type="button" className="linklike" onClick={resetCouncil}>
-                    Bring back today&apos;s council
+                    Bring back today&apos;s
                   </button>
                 )}
+                <button
+                  type="button"
+                  className="btn reroll-btn"
+                  onClick={rollCouncil}
+                  disabled={!!spin}
+                  title="Roll the dice: three new founders take the seats. Only you see it."
+                >
+                  <Die rolling={!!spin} face={spin ? face : 5} />
+                  {spin ? "Rolling…" : "Reroll the council"}
+                </button>
               </div>
             </div>
 
@@ -379,8 +357,6 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
               />
             ))}
           </section>
-
-          <ShareBar reading={reading} council={council} />
 
           <section className="other-signs" aria-labelledby="other-title">
             <h2 id="other-title" className="section-title">
