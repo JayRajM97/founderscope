@@ -56,6 +56,18 @@ export default function HomeView() {
       </section>
 
       <section aria-labelledby="pick">
+        <div className="finder">
+          <label htmlFor="bday">Not sure? Enter your birthday</label>
+          <div className="finder-row">
+            <input id="bday" type="date" value={birthday} min="1900-01-01" max="2030-12-31" onChange={(e) => setBirthday(e.target.value)} />
+            {found && (
+              <Link href={`/${found.slug}`} className="btn btn-primary">
+                You&apos;re a {found.name} <SignIcon sign={found} /> →
+              </Link>
+            )}
+          </div>
+          <p className="finder-note">Calculated from where the Sun actually was on that day, so cusp birthdays come out right.</p>
+        </div>
         <div className="pick-head">
           <p className="today-date">
             <span className="today-dot" aria-hidden="true" />
@@ -78,18 +90,6 @@ export default function HomeView() {
           ))}
         </div>
 
-        <div className="finder">
-          <label htmlFor="bday">Not sure? Enter your birthday</label>
-          <div className="finder-row">
-            <input id="bday" type="date" value={birthday} min="1900-01-01" max="2030-12-31" onChange={(e) => setBirthday(e.target.value)} />
-            {found && (
-              <Link href={`/${found.slug}`} className="btn btn-primary">
-                You&apos;re a {found.name} <SignIcon sign={found} /> →
-              </Link>
-            )}
-          </div>
-          <p className="finder-note">Calculated from where the Sun actually was on that day, so cusp birthdays come out right.</p>
-        </div>
       </section>
 
       <section aria-labelledby="council">
