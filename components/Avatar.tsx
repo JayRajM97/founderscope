@@ -58,7 +58,7 @@ export function PhotoCredit({ id }: { id: string }) {
   );
 }
 
-export type Spin = { strip: Advisor[]; id: number };
+export type Spin = { strip: Advisor[]; id: number; delay?: number };
 
 /**
  * A headshot that can turn into a slot-machine reel: faces whirl past, slow down,
@@ -68,7 +68,7 @@ export function SlotPhoto({ advisor, spin, onLanded }: { advisor: Advisor; spin:
   if (!spin) return <Avatar advisor={advisor} size="lg" />;
   return (
     <span className="slot" aria-hidden="true">
-      <span className="slot-strip" key={spin.id} style={{ "--n": spin.strip.length } as React.CSSProperties} onAnimationEnd={onLanded}>
+      <span className="slot-strip" key={spin.id} style={{ "--n": spin.strip.length, animationDelay: `${spin.delay ?? 0}ms` } as React.CSSProperties} onAnimationEnd={onLanded}>
         {spin.strip.map((a, i) => (
           <Avatar key={i} advisor={a} size="lg" eager />
         ))}

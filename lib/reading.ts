@@ -480,5 +480,3 @@ export function rolledSeat(reading: Reading, index: number, advisor: Advisor): C
       : `Rolled in for today's "${MOOD_LABEL[base.mood]}" energy. Born under ${advisor.sign.name}.`;
   return { advisor, quote, kind: base.kind, mood: base.mood, rolled: true, why };
 }
-
-/** Tarot-style titles for each seat, picked by the mood the seat speaks to. */
