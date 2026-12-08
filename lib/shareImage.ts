@@ -147,46 +147,43 @@ export async function drawShareImage(
   ctx.fillText(pill, L + 18, 134);
 
   // verdict
-  ctx.font = `500 66px ${display}`;
+  ctx.font = `500 70px ${display}`;
   if ("fontStretch" in ctx) (ctx as CanvasRenderingContext2D & { fontStretch: string }).fontStretch = "semi-condensed";
   ctx.fillStyle = INK;
-  let y = 222;
+  let y = 230;
   for (const line of wrap(ctx, `${reading.verdict}.`, textW, 3)) {
     ctx.fillText(line, L, y);
-    y += 68;
+    y += 72;
   }
   if ("fontStretch" in ctx) (ctx as CanvasRenderingContext2D & { fontStretch: string }).fontStretch = "normal";
 
-  // because
-  ctx.font = `400 24px ${sans}`;
-  ctx.fillStyle = BODY;
-  y += 4;
-  for (const line of wrap(ctx, `Because ${reading.because}.`, textW, 2)) {
-    ctx.fillText(line, L, y);
-    y += 34;
-  }
-
-  // quote, sitting on the bottom of the left column
-  const lead = council.find((c) => c.quote.text.length <= 120);
+  // the shortest quote at the table, sitting on the bottom of the left column
+  const lead = [...council].sort((x, z) => x.quote.text.length - z.quote.text.length)[0];
   if (lead) {
-    ctx.font = `500 22px ${sans}`;
-    const qLines = wrap(ctx, `“${lead.quote.text}”`, textW - 48, 3);
-    const boxH = 34 + qLines.length * 30 + 30;
+    ctx.font = `500 24px ${sans}`;
+    const room = SHARE_H - 48 - (y + 18); // space left under the headline
+    const maxLines = Math.max(2, Math.min(4, Math.floor((room - 74) / 32)));
+    const qLines = wrap(ctx, `“${lead.quote.text}”`, textW - 52, maxLines);
+    const boxH = 38 + qLines.length * 32 + 34;
     const top = SHARE_H - 48 - boxH;
-    if (top > y + 8) {
-      rr(ctx, L, top, textW, boxH, 18);
-      ctx.fillStyle = "#fff4d6";
-      ctx.fill();
-      ctx.fillStyle = INK;
-      let qy = top + 42;
-      for (const line of qLines) {
-        ctx.fillText(line, L + 24, qy);
-        qy += 30;
-      }
-      ctx.font = `500 17px ${sans}`;
-      ctx.fillStyle = BODY;
-      ctx.fillText(`— ${lead.advisor.name}`, L + 24, qy + 4);
+    rr(ctx, L, top, textW, boxH, 18);
+    ctx.fillStyle = "#fff4d6";
+    ctx.fill();
+    ctx.save();
+    rr(ctx, L, top, textW, boxH, 18);
+    ctx.clip();
+    ctx.fillStyle = "#ffbb26";
+    ctx.fillRect(L, top, 8, boxH);
+    ctx.restore();
+    ctx.fillStyle = INK;
+    let qy = top + 46;
+    for (const line of qLines) {
+      ctx.fillText(line, L + 28, qy);
+      qy += 32;
     }
+    ctx.font = `600 17px ${sans}`;
+    ctx.fillStyle = BODY;
+    ctx.fillText(`— ${lead.advisor.name}`, L + 28, qy + 6);
   }
 
   // council card
@@ -246,9 +243,19 @@ export async function drawShareImage(
     ctx.fillText(wrap(ctx, seat.advisor.role, tw, 1)[0], tx, rowY + 80);
   });
 
-  ctx.font = `500 16px ${sans}`;
+  // footer: where to get your own
+  ctx.strokeStyle = HAIR;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(cx + 28, cy + ch - 74);
+  ctx.lineTo(cx + cw - 28, cy + ch - 74);
+  ctx.stroke();
+  ctx.font = `500 15px ${sans}`;
   ctx.fillStyle = MUTED;
-  ctx.fillText(wrap(ctx, `${site}/${reading.sign.slug}`, cw - 56, 1)[0], cx + 28, cy + ch - 26);
+  ctx.fillText("Get your own reading", cx + 28, cy + ch - 46);
+  ctx.font = `600 18px ${sans}`;
+  ctx.fillStyle = INK;
+  ctx.fillText(site, cx + 28, cy + ch - 22);
 
   return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("toBlob"))), "image/png"));
 }

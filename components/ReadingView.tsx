@@ -284,8 +284,6 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
             ))}
           </section>
 
-          <ShareBar reading={reading} council={council} />
-
           <details className="explain">
             <summary>
               <span className="explain-summary">
@@ -357,6 +355,8 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
               />
             ))}
           </section>
+
+          <ShareBar reading={reading} council={council} />
 
           <section className="other-signs" aria-labelledby="other-title">
             <h2 id="other-title" className="section-title">

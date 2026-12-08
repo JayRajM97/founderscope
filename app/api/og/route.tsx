@@ -49,7 +49,7 @@ export async function GET(req: Request) {
         .catch(() => null),
     ),
   );
-  const lead = council.find((c) => c.quote.text.length <= 120) ?? null;
+  const lead = [...council].sort((x, z) => x.quote.text.length - z.quote.text.length)[0] ?? null;
   const out = { ...size, headers: { ...headers } as Record<string, string> };
   if (searchParams.get("download")) out.headers["Content-Disposition"] = `attachment; filename="founderscope-${sign.slug}-${dateKey}.png"`;
 
@@ -73,11 +73,10 @@ export async function GET(req: Request) {
               {`${sign.name} · ${MOOD_LABEL[r.mood]}`}
             </div>
           </div>
-          <div style={{ display: "flex", color: INK, fontSize: 62, lineHeight: 1.05, marginTop: 22, letterSpacing: -1.5 }}>{`${r.verdict}.`}</div>
-          <div style={{ display: "flex", color: BODY, fontSize: 24, lineHeight: 1.4, marginTop: 14 }}>{`Because ${r.because}.`}</div>
+          <div style={{ display: "flex", color: INK, fontSize: 66, lineHeight: 1.05, marginTop: 24, letterSpacing: -1.5 }}>{`${r.verdict}.`}</div>
           {lead && (
             <div style={{ display: "flex", flexDirection: "column", marginTop: "auto", background: "#fff4d6", borderRadius: 18, padding: "20px 24px" }}>
-              <div style={{ display: "flex", color: INK, fontSize: 22, lineHeight: 1.35 }}>{`“${lead.quote.text}”`}</div>
+              <div style={{ display: "flex", color: INK, fontSize: 22, lineHeight: 1.35 }}>{`“${lead.quote.text.length > 170 ? `${lead.quote.text.slice(0, 165).replace(/\s+\S*$/, "")}…` : lead.quote.text}”`}</div>
               <div style={{ display: "flex", color: BODY, fontSize: 17, marginTop: 8 }}>{`— ${lead.advisor.name}`}</div>
             </div>
           )}
@@ -105,7 +104,10 @@ export async function GET(req: Request) {
               </div>
             </div>
           ))}
-          <div style={{ display: "flex", color: GREY, fontSize: 16, marginTop: "auto" }}>{`${origin.replace(/^https?:\/\//, "")}/${sign.slug}`}</div>
+          <div style={{ display: "flex", flexDirection: "column", marginTop: "auto", borderTop: "2px solid #f2f0ed", paddingTop: 14 }}>
+            <div style={{ display: "flex", color: GREY, fontSize: 15 }}>Get your own reading</div>
+            <div style={{ display: "flex", color: INK, fontSize: 18, marginTop: 4 }}>founderscope-psi.vercel.app</div>
+          </div>
         </div>
       </div>
     ),

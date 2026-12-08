@@ -5,6 +5,8 @@ import { CouncilSeat, formatDateKey, Reading } from "@/lib/reading";
 import { drawShareImage } from "@/lib/shareImage";
 import { photoSrc } from "./Avatar";
 
+const SITE = "https://founderscope-psi.vercel.app";
+
 const ICONS = {
   x: "M4 4l16 16M20 4 4 20",
   linkedin: "M4.5 9.5v10M4.5 5.2v.1M9.5 19.5v-10M9.5 13.5c0-2.4 1.6-4.1 3.9-4.1s3.6 1.6 3.6 4.1v6",
@@ -38,14 +40,16 @@ export default function ShareBar({ reading, council }: { reading: Reading; counc
     setCanNative(typeof navigator.share === "function");
   }, []);
 
-  const url = origin ? `${origin}/${sign.slug}?d=${dateKey}` : "";
+  // Links and the image always point at the real site, even from a preview or local copy.
+  const base = /founderscope/.test(origin) ? origin : SITE;
+  const url = origin ? `${base}/${sign.slug}?d=${dateKey}` : "";
   const councilKey = council.map((c) => c.advisor.id).join(",");
 
   // Redraw the card whenever the council changes (a reroll shows up in the image too).
   useEffect(() => {
     if (!origin) return;
     let alive = true;
-    drawShareImage(reading, council, (id) => photoSrc(id), origin.replace(/^https?:\/\//, "").replace(/^null$/, "founderscope"))
+    drawShareImage(reading, council, (id) => photoSrc(id), base.replace(/^https?:\/\//, ""))
       .then(
         (blob) =>
           new Promise<void>((done) => {
