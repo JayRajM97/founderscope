@@ -5,7 +5,7 @@ import type { Sign } from "@/lib/zodiac";
  * (the Unicode symbols render as emoji on some phones and thin text on others).
  * Drawn on a 24×24 grid with round caps; colour follows the text colour.
  */
-const PATHS: string[] = [
+export const SIGN_PATHS: string[] = [
   // Aries: ram's horns
   "M12 21V10M12 10c0-4.2-2.3-6.5-5-6.5S3 5.3 3 7.6c0 2 1.5 3.4 3.4 3.4M12 10c0-4.2 2.3-6.5 5-6.5s4 1.8 4 4.1c0 2-1.5 3.4-3.4 3.4",
   // Taurus: bull's head
@@ -35,7 +35,7 @@ const PATHS: string[] = [
 export default function SignIcon({ sign, className = "" }: { sign: Sign; className?: string }) {
   return (
     <svg className={`sign-icon ${className}`} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d={PATHS[sign.index]} />
+      <path d={SIGN_PATHS[sign.index]} />
     </svg>
   );
 }

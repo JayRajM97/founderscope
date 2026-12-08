@@ -168,6 +168,69 @@ a {
   color: var(--muted);
   margin: 44px 0 14px;
 }
+/* today's date, sitting right above "Pick your sign" */
+.pick-head {
+  margin: 44px 0 14px;
+}
+[data-design] .pick-head .section-title,
+.pick-head .section-title {
+  margin: 0;
+}
+.today-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.today-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+[data-design="storybook"] .pick-head {
+  margin-top: 56px;
+}
+[data-design="storybook"] .today-date {
+  font: 500 15px var(--font-sans), sans-serif;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--body);
+}
+[data-design="storybook"] .today-dot {
+  background: #ff58ae;
+}
+[data-design="sunny"] .pick-head {
+  margin-top: 52px;
+}
+[data-design="sunny"] .today-date {
+  font: 400 14px var(--chrome);
+  letter-spacing: 0;
+  color: #333;
+}
+[data-design="sunny"] .today-dot {
+  border-radius: 0;
+  background: #007fff;
+}
+[data-design="pixel"] .pick-head {
+  margin-top: 64px;
+}
+[data-design="pixel"] .today-date {
+  font: 500 13px var(--code);
+  letter-spacing: 0;
+  color: #6120ee;
+}
+[data-design="pixel"] .today-dot {
+  border-radius: 0;
+  background: #6120ee;
+}
+
 .muted {
   color: var(--muted);
   margin: -4px 0 16px;
@@ -1886,41 +1949,7 @@ a {
 
 /* ===================== Council: view toggle, round table, dice ===================== */
 
-.council-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 16px;
-  flex-wrap: wrap;
-  margin: 44px 0 14px;
-}
-.council-head .section-title {
-  margin: 0;
-}
-.view-toggle {
-  display: inline-flex;
-  padding: 3px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--panel);
-}
-.view-toggle button {
-  appearance: none;
-  border: 0;
-  background: none;
-  color: var(--muted);
-  font: 600 12.5px var(--font-sans), sans-serif;
-  padding: 7px 13px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s;
-}
-.view-toggle button[aria-pressed="true"] {
-  background: var(--amber);
-  color: #0b0a09;
-}
-.seat.pop,
-.tarot-front.pop {
+.seat.pop {
   animation: seat-land 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 @keyframes seat-in {
@@ -2046,18 +2075,7 @@ a {
 }
 
 /* Storybook */
-[data-design="storybook"] .view-toggle {
-  background: #f6f4ef;
-  border: 0;
-}
-[data-design="storybook"] .view-toggle button {
-  color: #474645;
-  letter-spacing: -0.01em;
-}
-[data-design="storybook"] .view-toggle button[aria-pressed="true"] {
-  background: #121212;
-  color: #fff;
-}
+
 [data-design="storybook"] .slot {
   box-shadow: 0 0 0 3px #fff, 0 0 0 5px #ffcd6c;
 }
@@ -2066,58 +2084,13 @@ a {
 }
 
 /* Pop-up */
-[data-design="sunny"] .view-toggle {
-  background: transparent;
-  border: 2px solid #333;
-  border-radius: 0;
-  padding: 0;
-}
-[data-design="sunny"] .view-toggle button {
-  border-radius: 0;
-  color: #333;
-  font: 400 12px Arial, Helvetica, sans-serif;
-  text-transform: uppercase;
-  padding: 8px 12px;
-}
-[data-design="sunny"] .view-toggle button[aria-pressed="true"] {
-  background: #333;
-  color: #ffe600;
-}
+
 [data-design="sunny"] .slot::after {
   background: linear-gradient(rgba(255, 230, 0, 0.55), transparent 30%, transparent 70%, rgba(255, 230, 0, 0.55));
 }
 
-/* ===================== Council: tarot spread + dice tabs ===================== */
+/* ===================== Council: dice tabs ===================== */
 
-.spread {
-  display: grid;
-  gap: 34px 16px;
-  margin-top: 30px;
-}
-@media (min-width: 640px) {
-  .spread {
-    grid-template-columns: 1fr 1fr;
-  }
-  .tarot.patron {
-    grid-column: 1 / -1;
-  }
-}
-.tarot {
-  position: relative;
-  perspective: 1600px;
-}
-.tarot-inner {
-  position: relative;
-  height: 100%;
-  transform-style: preserve-3d;
-}
-.tarot:not(.is-dealt) .tarot-inner {
-  opacity: 0;
-  transform: rotateY(180deg);
-}
-.tarot.is-dealt .tarot-inner {
-  animation: deal 0.95s cubic-bezier(0.3, 1.15, 0.45, 1) calc(0.05s + var(--i) * 0.18s) both;
-}
 @keyframes deal {
   from {
     opacity: 0;
@@ -2130,131 +2103,6 @@ a {
   to {
     transform: none;
   }
-}
-.tarot-front {
-  position: relative;
-  height: 100%;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 16px 18px 16px;
-  outline: 1px solid rgba(255, 178, 56, 0.16);
-  outline-offset: -7px;
-}
-.tarot-band {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px 8px;
-  padding: 4px 2px 12px;
-  margin-bottom: 14px;
-  border-bottom: 1px solid var(--line);
-  font: 500 11px var(--font-mono), monospace;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.tarot-num {
-  font: italic 400 22px var(--font-serif), serif;
-  letter-spacing: 0;
-  color: var(--amber);
-  line-height: 1;
-}
-.tarot-title {
-  color: var(--text);
-}
-.tarot-mood::before {
-  content: "· ";
-}
-.tarot-hero {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.tarot-photo {
-  flex: none;
-  --s: 72px;
-}
-.tarot.patron .tarot-photo {
-  --s: 88px;
-}
-.tarot-photo > .avatar,
-.tarot-photo > .badge,
-.tarot-photo > .slot {
-  width: var(--s);
-  height: var(--s);
-}
-.tarot-photo > .badge {
-  border-radius: 50%;
-}
-.tarot-id {
-  min-width: 0;
-}
-.tarot-name {
-  font: 600 18px/1.2 var(--font-sans), sans-serif;
-  color: var(--text);
-}
-.tarot.patron .tarot-name {
-  font-size: 22px;
-}
-.tarot-meta {
-  margin-top: 3px;
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: var(--muted);
-}
-.tarot-rolled {
-  display: inline-block;
-  margin-top: 6px;
-  padding: 2px 8px;
-  border-radius: 6px;
-  font: 500 10.5px var(--font-mono), monospace;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--amber);
-  background: rgba(255, 178, 56, 0.1);
-}
-.tarot-front .seat-why {
-  margin: 14px 0 0;
-}
-.tarot-front .quote {
-  margin-top: 14px;
-}
-.tarot-back {
-  position: absolute;
-  inset: 0;
-  transform: rotateY(180deg);
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  border-radius: 16px;
-  border: 1px solid var(--amber-dim);
-  background:
-    repeating-linear-gradient(45deg, rgba(255, 178, 56, 0.08) 0 10px, transparent 10px 20px),
-    var(--panel-2);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  color: var(--amber);
-}
-.tarot-back-mark {
-  display: grid;
-  place-items: center;
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  border: 1px solid var(--amber-dim);
-  background: var(--panel);
-}
-.tarot-back-mark .sign-icon {
-  width: 34px;
-  height: 34px;
-}
-.tarot-back-word {
-  font: italic 400 26px var(--font-serif), serif;
 }
 
 /* dice tab: rides on the card's top edge, half outside it */
@@ -2304,12 +2152,6 @@ a {
 .die-tab:not(:disabled) .die {
   animation: die-wiggle 5s ease-in-out 2.5s infinite;
 }
-.tarot:not(.is-dealt) .die-tab {
-  opacity: 0;
-}
-.tarot.is-dealt .die-tab {
-  animation: tab-in 0.4s ease-out calc(0.9s + var(--i) * 0.18s) both;
-}
 
 @keyframes tab-in {
   from {
@@ -2321,78 +2163,19 @@ a {
     transform: none;
   }
 }
-.tarot-front.is-rolling .seat-why,
 .seat.is-rolling .seat-why {
   opacity: 0.25;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tarot-inner,
-  .die-tab,
-  .tarot-front {
+  .die-tab {
     animation-duration: 0.01ms !important;
     animation-delay: 0s !important;
   }
 }
 
 /* Storybook */
-[data-design="storybook"] .tarot-front {
-  background: #fff;
-  border: 0;
-  border-radius: 10px;
-  box-shadow: var(--hair);
-  outline: 1px dashed #e5d5c3;
-  outline-offset: -8px;
-}
-[data-design="storybook"] .tarot-band {
-  font-family: var(--font-sans), sans-serif;
-  letter-spacing: -0.01em;
-  text-transform: none;
-  font-size: 13px;
-  border-bottom-color: #f2f0ed;
-  color: #7e7e7d;
-}
-[data-design="storybook"] .tarot-num {
-  font: 600 18px var(--font-sans), sans-serif;
-  color: #ff3e00;
-}
-[data-design="storybook"] .tarot-title {
-  color: #121212;
-  font-weight: 600;
-}
-[data-design="storybook"] .tarot-name {
-  color: #121212;
-  letter-spacing: -0.019em;
-}
-[data-design="storybook"] .tarot-photo > .avatar,
-[data-design="storybook"] .tarot-photo > .slot {
-  box-shadow: 0 0 0 3px #fff, 0 0 0 5px #ffcd6c;
-}
-[data-design="storybook"] [data-tint="1"] .tarot-photo > .avatar { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #64c6ff; }
-[data-design="storybook"] [data-tint="2"] .tarot-photo > .avatar { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #00c978; }
-[data-design="storybook"] [data-tint="3"] .tarot-photo > .avatar { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #ff58ae; }
-[data-design="storybook"] .tarot-rolled {
-  font-family: var(--font-sans), sans-serif;
-  letter-spacing: 0;
-  text-transform: none;
-  font-size: 12px;
-  color: #121212;
-  background: #fff3d6;
-}
-[data-design="storybook"] .tarot-back {
-  border: 0;
-  border-radius: 10px;
-  background: radial-gradient(#ffcd6c 2px, transparent 2.5px) 0 0 / 18px 18px, #fff3d6;
-  color: #ff3e00;
-}
-[data-design="storybook"] .tarot-back-mark {
-  border: 0;
-  background: #fff;
-}
-[data-design="storybook"] .tarot-back-word {
-  font: 600 22px var(--font-sans), sans-serif;
-  color: #121212;
-}
+
 [data-design="storybook"] .die-tab {
   background: #121212;
   color: #fff;
@@ -2401,64 +2184,7 @@ a {
 }
 
 /* Pop-up */
-[data-design="sunny"] .tarot-front {
-  background: #fff;
-  border: 0;
-  border-radius: 0;
-  outline: 2px solid #333;
-  outline-offset: -8px;
-}
-[data-design="sunny"] .tarot-band {
-  font: 400 12px Arial, Helvetica, sans-serif;
-  letter-spacing: 0;
-  color: #333;
-  border-bottom: 2px solid #333;
-}
-[data-design="sunny"] .tarot-num {
-  font: 400 26px var(--pop);
-  color: #007fff;
-}
-[data-design="sunny"] .tarot-title {
-  font: 400 18px var(--pop);
-  text-transform: none;
-}
-[data-design="sunny"] .tarot-name {
-  font: 400 24px/1 var(--pop);
-  color: #333;
-}
-[data-design="sunny"] .tarot.patron .tarot-name {
-  font-size: 30px;
-}
-[data-design="sunny"] .tarot-meta {
-  color: #333;
-  font-family: Arial, Helvetica, sans-serif;
-}
-[data-design="sunny"] .tarot-photo > .avatar,
-[data-design="sunny"] .tarot-photo > .slot {
-  box-shadow: 0 0 0 4px #007fff;
-}
-[data-design="sunny"] .tarot-rolled {
-  border-radius: 0;
-  background: #007fff;
-  color: #fff;
-  font-family: Arial, Helvetica, sans-serif;
-  letter-spacing: 0;
-}
-[data-design="sunny"] .tarot-back {
-  border: 0;
-  border-radius: 0;
-  background: #007fff;
-  color: #ffe600;
-}
-[data-design="sunny"] .tarot-back-mark {
-  border: 0;
-  background: #ffe600;
-  color: #007fff;
-}
-[data-design="sunny"] .tarot-back-word {
-  font: 400 34px var(--pop);
-  color: #fff;
-}
+
 [data-design="sunny"] .die-tab {
   background: #333;
   color: #ffe600;
@@ -2613,9 +2339,7 @@ a {
   color: #000;
   margin-top: 64px;
 }
-[data-design="pixel"] .council-head {
-  margin-top: 64px;
-}
+
 [data-design="pixel"] .muted {
   color: #787882;
 }
@@ -2625,8 +2349,7 @@ a {
 [data-design="pixel"] .seat,
 [data-design="pixel"] .stat,
 [data-design="pixel"] .roster li,
-[data-design="pixel"] .finder,
-[data-design="pixel"] .tarot-front {
+[data-design="pixel"] .finder {
   background: #fff;
   border: 1px solid #e5e7eb;
   border-radius: 12px;
@@ -2703,8 +2426,7 @@ a {
   font-size: 15px;
 }
 [data-design="pixel"] .roster-sign,
-[data-design="pixel"] .seat-meta,
-[data-design="pixel"] .tarot-meta {
+[data-design="pixel"] .seat-meta {
   color: #787882;
   font-family: var(--focal);
 }
@@ -2717,28 +2439,20 @@ a {
   background: #f4f4f5;
 }
 [data-design="pixel"] .avatar-lg,
-[data-design="pixel"] .tarot-photo > .avatar,
-[data-design="pixel"] .tarot-photo > .slot,
 [data-design="pixel"] .slot {
   border-radius: 8px;
   box-shadow: none;
   border: 4px solid #99ecff;
 }
-[data-design="pixel"] [data-tint="1"] .avatar-lg,
-[data-design="pixel"] [data-tint="1"] .tarot-photo > .avatar { border-color: #f1ffd2; }
-[data-design="pixel"] [data-tint="2"] .avatar-lg,
-[data-design="pixel"] [data-tint="2"] .tarot-photo > .avatar { border-color: #d0b7f9; }
-[data-design="pixel"] [data-tint="3"] .avatar-lg,
-[data-design="pixel"] [data-tint="3"] .tarot-photo > .avatar { border-color: #ffddfa; }
-[data-design="pixel"] [data-tint="4"] .avatar-lg,
-[data-design="pixel"] [data-tint="4"] .tarot-photo > .avatar { border-color: #ab77ff; }
+[data-design="pixel"] [data-tint="1"] .avatar-lg { border-color: #f1ffd2; }
+[data-design="pixel"] [data-tint="2"] .avatar-lg { border-color: #d0b7f9; }
+[data-design="pixel"] [data-tint="3"] .avatar-lg { border-color: #ffddfa; }
+[data-design="pixel"] [data-tint="4"] .avatar-lg { border-color: #ab77ff; }
 [data-design="pixel"] .slot {
   --s: 64px;
   border-color: #1b1b1d;
 }
-[data-design="pixel"] .tarot-photo > .slot {
-  border-color: #1b1b1d;
-}
+
 [data-design="pixel"] .slot-strip > .avatar {
   border: 0;
   border-radius: 0;
@@ -2852,67 +2566,7 @@ a {
 }
 
 /* council */
-[data-design="pixel"] .view-toggle {
-  background: #f4f4f5;
-  border: 1px solid #e5e7eb;
-  border-radius: 4px;
-  padding: 2px;
-}
-[data-design="pixel"] .view-toggle button {
-  border-radius: 3px;
-  color: #383a42;
-  font: 600 13px var(--ui);
-}
-[data-design="pixel"] .view-toggle button[aria-pressed="true"] {
-  background: #252527;
-  color: #fff;
-}
-[data-design="pixel"] .tarot-band {
-  font: 400 12px var(--code);
-  letter-spacing: 0;
-  text-transform: none;
-  color: #787882;
-  border-bottom-color: #e5e7eb;
-}
-[data-design="pixel"] .tarot-num {
-  font: 700 18px var(--focal);
-  color: #6120ee;
-}
-[data-design="pixel"] .tarot-title {
-  font: 600 15px var(--focal);
-  letter-spacing: -0.01em;
-  color: #000;
-}
-[data-design="pixel"] .tarot-name {
-  font-family: var(--focal);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: #000;
-}
-[data-design="pixel"] .tarot-rolled {
-  border-radius: 4px;
-  background: #ffddfa;
-  color: #1b1b1d;
-  font: 600 12px var(--ui);
-  letter-spacing: 0;
-  text-transform: none;
-}
-[data-design="pixel"] .tarot-back {
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  background: conic-gradient(#99ecff 25%, #b8f2ff 0 50%, #99ecff 0 75%, #b8f2ff 0) 0 0 / 16px 16px;
-  color: #000;
-}
-[data-design="pixel"] .tarot-back-mark {
-  border: 0;
-  border-radius: 4px;
-  background: #fff;
-  color: #6120ee;
-}
-[data-design="pixel"] .tarot-back-word {
-  font: 700 28px var(--focal);
-  letter-spacing: -0.03em;
-}
+
 [data-design="pixel"] .seat-kind {
   border-radius: 4px;
   background: #f4f4f5;
@@ -3036,9 +2690,6 @@ a {
   color: #ffddfa;
   text-decoration: underline;
 }
-[data-design] .council-head .section-title {
-  margin: 0;
-}
 
 /* ===================== Sign emblems (illustrated) ===================== */
 :root {
@@ -3154,17 +2805,6 @@ a {
   }
 }
 
-/* tarot card backs */
-.tarot-back-mark {
-  width: 96px;
-  height: 96px;
-  padding: 14px;
-}
-[data-design="pixel"] .tarot-back-mark {
-  padding: 16px;
-  color: #004012;
-}
-
 /* sign links at the bottom of a reading */
 .other-signs a {
   display: inline-flex;
@@ -3176,4 +2816,317 @@ a {
   height: 22px;
   --em-fill: transparent;
   --em-face: transparent;
+}
+
+/* ===================== Plain-English forecast + "How we read your day" ===================== */
+.because {
+  margin: -6px 0 16px;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.horoscope-label {
+  display: block;
+  margin-bottom: 2px;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.horoscope + .horoscope {
+  margin-top: 16px;
+}
+
+.explain {
+  --wheel-you: var(--amber);
+  --wheel-moon: var(--blue);
+  --wheel-line: var(--text);
+  --wheel-rim: var(--line);
+  --wheel-ink: var(--muted);
+  --wheel-on: #0b0a09;
+}
+.explain-body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: start;
+}
+@media (min-width: 640px) {
+  .explain-body {
+    grid-template-columns: 220px 1fr;
+    gap: 28px;
+  }
+}
+.sky-wheel {
+  margin: 0 auto;
+  width: min(240px, 72vw);
+}
+.sky-wheel svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.wheel-wedge {
+  fill: transparent;
+  stroke: var(--wheel-rim);
+  stroke-width: 1.2;
+}
+.wheel-icon path {
+  fill: none;
+  stroke: var(--wheel-ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wheel-slot.is-you .wheel-wedge {
+  fill: var(--wheel-you);
+}
+.wheel-slot.is-moon .wheel-wedge {
+  fill: var(--wheel-moon);
+}
+.wheel-slot.is-both .wheel-wedge {
+  fill: var(--wheel-you);
+  stroke: var(--wheel-moon);
+  stroke-width: 4;
+}
+.wheel-slot.is-you .wheel-icon path,
+.wheel-slot.is-moon .wheel-icon path {
+  stroke: var(--wheel-on);
+  stroke-width: 2.2;
+}
+.wheel-chord {
+  stroke: var(--wheel-line);
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+}
+.wheel-dot {
+  stroke: var(--wheel-line);
+  stroke-width: 2;
+}
+.wheel-dot.is-you {
+  fill: var(--wheel-you);
+}
+.wheel-dot.is-moon {
+  fill: var(--wheel-moon);
+}
+.sky-wheel figcaption {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 12px;
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  color: var(--muted);
+}
+.sky-wheel figcaption span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.sky-wheel figcaption i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--wheel-you);
+}
+.sky-wheel figcaption i.is-moon {
+  background: var(--wheel-moon);
+}
+.explain-steps {
+  list-style: none;
+  counter-reset: step;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.explain-steps li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 36px;
+}
+.explain-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--bg);
+  background: var(--amber);
+}
+.explain-steps b {
+  display: block;
+  font-size: 15px;
+  color: var(--text);
+}
+.explain-steps p {
+  margin: 3px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.explain-foot {
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* storybook */
+[data-design="storybook"] .because {
+  font-family: var(--font-sans), sans-serif;
+  color: var(--body);
+  letter-spacing: -0.012em;
+}
+[data-design="storybook"] .horoscope-label {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #ff3e00;
+}
+[data-design="storybook"] .explain {
+  --wheel-you: #ff58ae;
+  --wheel-moon: #64c6ff;
+  --wheel-line: #121212;
+  --wheel-rim: #e5d5c3;
+  --wheel-ink: #7e7e7d;
+  --wheel-on: #fff;
+}
+[data-design="storybook"] .sky-wheel figcaption,
+[data-design="storybook"] .explain-steps li::before {
+  font-family: var(--font-sans), sans-serif;
+}
+[data-design="storybook"] .explain-steps li::before {
+  background: #ffbb26;
+  color: #121212;
+}
+[data-design="storybook"] .explain-steps b {
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+[data-design="storybook"] .explain-steps p,
+[data-design="storybook"] .explain-foot {
+  color: var(--body);
+  letter-spacing: -0.012em;
+}
+[data-design="storybook"] .explain-foot {
+  border: 0;
+  background: #f6f4ef;
+}
+
+/* pop-up */
+[data-design="sunny"] .because,
+[data-design="sunny"] .explain-steps p,
+[data-design="sunny"] .explain-foot,
+[data-design="sunny"] .sky-wheel figcaption {
+  font-family: var(--chrome);
+  color: #333;
+}
+[data-design="sunny"] .horoscope-label {
+  font-family: var(--chrome);
+  font-weight: 700;
+  letter-spacing: 0;
+  color: #333;
+}
+[data-design="sunny"] .explain {
+  --wheel-you: #ff5ca8;
+  --wheel-moon: #007fff;
+  --wheel-line: #333;
+  --wheel-rim: #333;
+  --wheel-ink: #333;
+  --wheel-on: #fff;
+}
+[data-design="sunny"] .wheel-wedge {
+  stroke-width: 2;
+}
+[data-design="sunny"] .sky-wheel svg {
+  background: #fff;
+  border-radius: 50%;
+}
+[data-design="sunny"] .explain-steps b {
+  font: 400 20px var(--pop);
+  color: #333;
+}
+[data-design="sunny"] .explain-steps li::before {
+  border-radius: 0;
+  background: #333;
+  color: #ffe600;
+  font-family: var(--chrome);
+}
+[data-design="sunny"] .explain-foot {
+  border: 2px solid #333;
+  border-radius: 0;
+  background: #fff;
+}
+
+/* pixel */
+[data-design="pixel"] .because {
+  font: 400 16px / 1.45 var(--focal);
+  color: #787882;
+}
+[data-design="pixel"] .horoscope-label {
+  font: 500 12px var(--code);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: #6120ee;
+}
+[data-design="pixel"] .explain {
+  --wheel-you: #6120ee;
+  --wheel-moon: #99ecff;
+  --wheel-line: #1b1b1d;
+  --wheel-rim: #e5e7eb;
+  --wheel-ink: #787882;
+  --wheel-on: #fff;
+}
+[data-design="pixel"] .wheel-slot.is-moon .wheel-icon path {
+  stroke: #1b1b1d;
+}
+[data-design="pixel"] .wheel-chord,
+[data-design="pixel"] .wheel-wedge {
+  shape-rendering: crispEdges;
+}
+[data-design="pixel"] .sky-wheel figcaption {
+  font: 400 12px var(--code);
+  color: #383a42;
+}
+[data-design="pixel"] .sky-wheel figcaption i {
+  border-radius: 0;
+}
+[data-design="pixel"] .explain-steps li::before {
+  border-radius: 4px;
+  background: #252527;
+  color: #fff;
+  font-family: var(--code);
+}
+[data-design="pixel"] .explain-steps b {
+  font: 700 16px var(--focal);
+  letter-spacing: -0.01em;
+  color: #000;
+}
+[data-design="pixel"] .explain-steps p {
+  font: 400 15px / 1.5 var(--focal);
+  color: #383a42;
+}
+[data-design="pixel"] .explain-foot {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #f1ffd2;
+  color: #004012;
+  font-family: var(--focal);
 }

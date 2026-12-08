@@ -1,6 +1,6 @@
 import { ADVISORS, Advisor, Mood, Quote, patronsOf } from "./advisors";
 import { getSky, Sky } from "./sky";
-import { aspectBetween, Aspect, harmony, Sign, SIGNS, Theme } from "./zodiac";
+import { aspectBetween, Aspect, AspectName, harmony, Sign, SIGNS, Theme } from "./zodiac";
 
 // ---------- deterministic randomness (same sign + same day = same reading) ----------
 
@@ -53,62 +53,141 @@ const THEME_TO_MOOD: Record<Theme, Mood> = {
 
 const MOOD_TEXT: Record<Mood, string[]> = {
   caution: [
-    "Your stars say slow down. This is not the day for big risks, bold pivots or signing anything you can't undo.",
-    "Tension in the chart. Double-check the numbers, re-read the contract and leave the all-in bet for another day.",
-    "Careful energy today. Protect what's working before you chase what might work.",
+    "Be careful today. It's not the day for big risks, bold pivots or signing anything you can't undo.",
+    "Double-check before you commit: re-read the contract, re-run the numbers and save the big bet for another day.",
+    "Protect what's already working instead of chasing something new.",
   ],
   opportunity: [
-    "A door opens sideways today, probably not where you were looking. Say yes to the small, unexpected thing.",
-    "Opportunity is in the air, but it's quiet. It will look like a side conversation, a stray idea, a cold DM.",
-    "The chart favors new openings. Keep your calendar a little loose so luck has somewhere to land.",
+    "Watch for small, unexpected chances today. Say yes to the intro, the side conversation, the odd request.",
+    "Good things may show up quietly today: a cold email, a stray idea, a chat after a meeting. Follow up on them.",
+    "Leave some room in your calendar today. Chances need space to land.",
   ],
   go: [
-    "Green light. The sky is unusually cooperative, so this is the day to push the ambitious thing forward.",
-    "Momentum is on your side. Ship, ask, pitch, publish. Whatever you've been sitting on, now's the time.",
-    "Easy flow in the chart today. Aim higher than feels reasonable. The universe is in a generous mood.",
+    "A good day to push the ambitious thing forward. Things should go more smoothly than usual.",
+    "Ship it, pitch it, ask for it. Whatever you've been sitting on, today is a good day to do it.",
+    "Things flow easily today, so aim a little higher than feels comfortable.",
   ],
   focus: [
-    "The Moon is sitting right on your sign, which turns the spotlight inward. Go deep on one thing and ignore the noise.",
-    "A day for depth, not breadth. Close the tabs, mute the group chats and give one problem your full attention.",
-    "Your energy is concentrated today. Spend it on the work only you can do.",
+    "Pick one important thing and go deep on it. Ignore the noise.",
+    "Depth beats breadth today. Close the tabs, mute the chats and give one problem your full attention.",
+    "Your focus is strong today. Spend it on the work only you can do.",
   ],
   people: [
-    "Today is about other people: partners, co-founders, customers, the one person you've been meaning to call.",
-    "The chart points outward. Your best move today probably involves someone else's brain.",
-    "Relationships are where the action is. Listen more than you pitch.",
+    "Today goes better with other people: co-founders, customers, partners, or the person you've been meaning to call.",
+    "Don't solve it alone today. Ask for help, pair up on the hard problem or get a second opinion.",
+    "Spend today on relationships. Listen more than you pitch.",
   ],
   reset: [
-    "The angles are a little awkward today. Not bad, just off. A good day to recalibrate rather than accelerate.",
-    "Something needs adjusting. Step back, question an assumption and come back sharper tomorrow.",
-    "Mixed signals in the sky. Use the day to tidy up, rethink and drop what no longer fits.",
+    "Today feels a little off. Not bad, just awkward. Fix and adjust instead of speeding up.",
+    "Something needs adjusting. Step back, question one assumption and come back sharper tomorrow.",
+    "Mixed signals today. Tidy up, rethink and drop what no longer fits.",
   ],
 };
 
-const MOON_WEATHER: string[] = [
-  "Moon in Aries brings ship-first energy: whoever pushes to prod before lunch wins.",
-  "Moon in Taurus is slow, steady and stubborn. Boring work that compounds is favored.",
-  "Moon in Gemini multiplies tabs and ideas. Great for brainstorming, rough on focus.",
-  "Moon in Cancer is protective. Look after your team and your runway.",
-  "Moon in Leo wants a launch. Demo-day vibes, ready or not.",
-  "Moon in Virgo lights up the bug tracker. Precision beats charisma.",
-  "Moon in Libra favors partnerships, negotiations and co-founder talks.",
-  "Moon in Scorpio is intense and secretive. Deep work, stealth mode, hard truths.",
-  "Moon in Sagittarius thinks big. Write the memo for where this is going in ten years.",
-  "Moon in Capricorn has board-meeting energy: metrics, milestones, discipline.",
-  "Moon in Aquarius is contrarian hour. The weird idea is closer to right than consensus thinks.",
-  "Moon in Pisces is dreamy and intuitive. Good for taste, bad for spreadsheets.",
+/** The day's verdict in one plain sentence: the big headline on the reading page. */
+export const MOOD_VERDICT: Record<Mood, string> = {
+  caution: "Today is a day to be careful",
+  opportunity: "Small chances show up today",
+  go: "Today is a good day to push forward",
+  focus: "Today is for deep focus on one thing",
+  people: "Today goes better with other people",
+  reset: "Today is for fixing, not pushing",
+};
+
+/** What each sign stands for, in a few plain words. */
+const SIGN_MEANING: string[] = [
+  "action and speed",
+  "steadiness and slow, patient progress",
+  "talk, ideas and curiosity",
+  "care, home and safety",
+  "confidence and showing your work",
+  "detail and fixing things",
+  "partnership, balance and fairness",
+  "intensity and digging deep",
+  "big ideas and the long view",
+  "ambition, discipline and structure",
+  "originality and doing things differently",
+  "imagination and intuition",
 ];
 
+const MOON_WEATHER: string[] = [
+  "Speed beats polish today. Ship the small thing before lunch.",
+  "Boring, repeatable work pays off more than flashy moves.",
+  "Great for brainstorming and conversations, harder for focus.",
+  "Check in on your team and protect your runway.",
+  "Show your work: demo it, post it, present it.",
+  "Fix bugs, tidy the docs, sweat the small stuff.",
+  "A good day for negotiations and co-founder talks.",
+  "Go deep, keep it quiet, have the hard conversation.",
+  "Step back and write down where this is going in ten years.",
+  "Look at the numbers, set milestones, do the unglamorous work.",
+  "The odd idea deserves a closer look today.",
+  "Good for design and taste, bad for spreadsheets.",
+];
+
+/** What the phase suggests you do. */
 const PHASE_TEXT: Record<string, string> = {
-  "New Moon": "A New Moon is for beginnings: start the thing, quietly.",
-  "Waxing Crescent": "The waxing crescent rewards small first steps.",
-  "First Quarter": "First Quarter Moon: decision time. Commit or cut.",
-  "Waxing Gibbous": "The Moon is almost full, so polish before the reveal.",
-  "Full Moon": "Full Moon: things come to light. Launch, announce, celebrate.",
-  "Waning Gibbous": "The waning Moon favors sharing what you've learned.",
-  "Last Quarter": "Last Quarter Moon: let go of what isn't working.",
-  "Waning Crescent": "The waning crescent is for rest and reflection before the next cycle.",
+  "New Moon": "It's also a New Moon, the traditional time to begin: start the new thing, even if quietly.",
+  "Waxing Crescent": "The Moon is a growing crescent, which rewards small first steps.",
+  "First Quarter": "The Moon is half full and growing, traditionally a time for decisions: commit or cut.",
+  "Waxing Gibbous": "The Moon is almost full, so polish things before you show them.",
+  "Full Moon": "It's a Full Moon, traditionally when things come to light: launch, announce, celebrate.",
+  "Waning Gibbous": "The Moon is just past full, a good time to share what you've learned.",
+  "Last Quarter": "The Moon is half full and shrinking, a time to drop what isn't working.",
+  "Waning Crescent": "The Moon is a fading crescent, a time to rest and reflect before the next cycle.",
 };
+
+/** What the phase is, for the "how we read it" breakdown. */
+const PHASE_FACT: Record<string, string> = {
+  "New Moon": "The Moon is dark: the start of its 29½-day cycle. Traditionally a time to begin things.",
+  "Waxing Crescent": "A thin sliver that's growing. Traditionally a time for first steps.",
+  "First Quarter": "Half lit and growing. Traditionally a time to make decisions.",
+  "Waxing Gibbous": "Almost full. Traditionally a time to refine and prepare.",
+  "Full Moon": "Fully lit, the peak of the cycle. Traditionally when things come to light.",
+  "Waning Gibbous": "Just past full and shrinking. Traditionally a time to share and teach.",
+  "Last Quarter": "Half lit and shrinking. Traditionally a time to let go.",
+  "Waning Crescent": "A thin, fading sliver. Traditionally a time to rest.",
+};
+
+/** How the Moon's sign relates to yours, in words: "is directly opposite Gemini". */
+const ASPECT_RELATION: Record<AspectName, (you: string) => string> = {
+  conjunction: (you) => `is in your sign, ${you}`,
+  "semi-sextile": (you) => `is right next to your sign, ${you}`,
+  sextile: (you) => `makes a friendly angle with your sign, ${you}`,
+  square: (you) => `makes a tense angle with your sign, ${you}`,
+  trine: (you) => `makes an easy angle with your sign, ${you}`,
+  quincunx: (you) => `makes an awkward angle with your sign, ${you}`,
+  opposition: (you) => `is directly opposite your sign, ${you}`,
+};
+
+const ASPECT_TITLE: Record<AspectName, string> = {
+  conjunction: "same sign",
+  "semi-sextile": "next door (1 sign apart)",
+  sextile: "friendly (2 signs apart)",
+  square: "tense (3 signs apart)",
+  trine: "easy (4 signs apart)",
+  quincunx: "awkward (5 signs apart)",
+  opposition: "opposite (6 signs apart)",
+};
+
+function aspectExplain(name: AspectName, you: Sign, moon: Sign): string {
+  switch (name) {
+    case "conjunction":
+      return `The Moon is sitting in your own sign. Astrologers call this a conjunction and read it as a day when your energy is concentrated, which is good for focus.`;
+    case "semi-sextile":
+      return `${moon.name} sits right next to ${you.name} on the wheel. Neighbouring signs have little in common, so astrologers read this as a slightly awkward day: adjust, don't push.`;
+    case "sextile":
+      return `${moon.name} is two signs away from ${you.name}. Astrologers call this a sextile, a friendly angle that brings small openings if you act on them.`;
+    case "square":
+      return `${moon.name} is three signs from ${you.name}, a right angle on the wheel. Astrologers call this a square and read it as friction, so today calls for care.`;
+    case "trine":
+      return `${moon.name} is four signs from ${you.name}, and both are ${you.element} signs. Astrologers call this a trine, the smoothest angle there is, so things tend to flow.`;
+    case "quincunx":
+      return `${moon.name} is five signs from ${you.name}, and the two share almost nothing. Astrologers call this a quincunx and read it as a day to adjust rather than speed up.`;
+    case "opposition":
+      return `${moon.name} sits straight across the wheel from ${you.name}, like someone across the table. Astrologers call this an opposition and read it as a day about other people.`;
+  }
+}
 
 const AVOID = [
   "Meetings that could have been a doc",
@@ -164,7 +243,13 @@ export interface Reading {
   mood: Mood;
   secondMood: Mood;
   headline: string;
-  horoscope: string[];
+  /** The day in one plain sentence, e.g. "Today goes better with other people". */
+  verdict: string;
+  /** Why, in plain words: "the Moon, now in Sagittarius, is directly opposite your sign, Gemini". */
+  because: string;
+  horoscope: { label: string; text: string }[];
+  /** Step-by-step: how the sky turned into this reading. */
+  explain: { title: string; text: string }[];
   council: CouncilSeat[];
   energy: number; // 1..5
   luckyNumber: number;
@@ -231,12 +316,47 @@ export function getReading(sign: Sign, dateKey: string, sky: Sky = getSky(dateKe
       ? `The Moon is in ${sign.name}, your sun sign`
       : `Moon in ${sky.moonSign.name} ${aspect.verb} your ${sign.name} sun`;
 
+  const moon = sky.moonSign;
   const horoscope = [
-    `${pick(r, MOOD_TEXT[mood])} As ${/^[AEIOU]/.test(sign.name) ? "an" : "a"} ${sign.name}, you ${sign.trait}.`,
-    `${MOON_WEATHER[sky.moonSign.index]} ${PHASE_TEXT[sky.moonPhaseName]}`,
+    {
+      label: "What it means for you",
+      text: `${pick(r, MOOD_TEXT[mood])} (As ${/^[AEIOU]/.test(sign.name) ? "an" : "a"} ${sign.name}, you ${sign.trait}.)`,
+    },
+    {
+      label: "The mood of the day",
+      text: `The Moon is in ${moon.name}, the sign of ${SIGN_MEANING[moon.index]}. ${MOON_WEATHER[moon.index]} ${PHASE_TEXT[sky.moonPhaseName]}`,
+    },
   ];
   if (sky.mercuryRetrograde) {
-    horoscope.push("Mercury is retrograde: re-read before you hit send, deploy or sign. Backups are a love language.");
+    horoscope.push({
+      label: "Heads up",
+      text: "Mercury is retrograde, which astrologers blame for mix-ups. Re-read before you send, deploy or sign.",
+    });
+  }
+
+  const explain = [
+    {
+      title: `Your sign: ${sign.name}`,
+      text: `The Sun was in ${sign.name} when you were born (roughly ${sign.dates}). That's your sun sign, the one most horoscopes go by.`,
+    },
+    {
+      title: `Today's Moon: ${moon.name}`,
+      text: `The Moon passes through all 12 signs every month, spending about 2½ days in each, so astrologers use it to read the mood of the day. ${moon.name} is about ${SIGN_MEANING[moon.index]}.`,
+    },
+    {
+      title: `The angle: ${ASPECT_TITLE[aspect.name]}`,
+      text: aspectExplain(aspect.name, sign, moon),
+    },
+    {
+      title: `Moon phase: ${sky.moonPhaseName}, ${Math.round(sky.moonIllumination * 100)}% lit`,
+      text: PHASE_FACT[sky.moonPhaseName],
+    },
+  ];
+  if (sky.mercuryRetrograde) {
+    explain.push({
+      title: "Mercury: retrograde",
+      text: "Seen from Earth, Mercury looks like it's moving backward for about three weeks. Astrologers link it with miscommunication and tech hiccups.",
+    });
   }
 
   const base: Record<Mood, number> = { go: 5, opportunity: 4, focus: 4, people: 3, reset: 3, caution: 2 };
@@ -256,7 +376,10 @@ export function getReading(sign: Sign, dateKey: string, sky: Sky = getSky(dateKe
     mood,
     secondMood,
     headline,
+    verdict: MOOD_VERDICT[mood],
+    because: `the Moon, now in ${moon.name}, ${ASPECT_RELATION[aspect.name](sign.name)}`,
     horoscope,
+    explain,
     council,
     energy,
     luckyNumber: 1 + Math.floor(r() * 99),
@@ -308,11 +431,3 @@ export function rolledSeat(reading: Reading, index: number, advisor: Advisor): C
 }
 
 /** Tarot-style titles for each seat, picked by the mood the seat speaks to. */
-export const SEAT_TITLE: Record<Mood, string> = {
-  caution: "The Guardian",
-  opportunity: "The Scout",
-  go: "The Igniter",
-  focus: "The Hermit",
-  people: "The Connector",
-  reset: "The Tinkerer",
-};

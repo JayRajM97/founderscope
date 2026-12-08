@@ -10,16 +10,16 @@ import PopupScene from "./PopupScene";
 import PixelCritters from "./PixelCritters";
 import SignIcon from "./SignIcon";
 import SignEmblem from "./SignEmblem";
-import { PhotoCredit, SlotPhoto } from "./Avatar";
-import CouncilSpread, { DieTab, SeatSpin } from "./CouncilSpread";
+import SkyWheel from "./SkyWheel";
+import { Die, PhotoCredit, SlotPhoto, Spin } from "./Avatar";
 import { ADVISORS, Advisor, formatBirthday } from "@/lib/advisors";
 import { addDays, CouncilSeat, formatDateKey, getReading, MOOD_LABEL, rolledSeat, rollCandidates } from "@/lib/reading";
 import { isDateKey, localDateKey } from "@/lib/sky";
 import { Sign, SIGNS, signBySlug } from "@/lib/zodiac";
 
 const CELLS = 16;
-const VIEW_KEY = "fs-council";
-type View = "spread" | "cards";
+
+type SeatSpin = Spin & { seat: number };
 
 function shuffle<T>(list: T[]): T[] {
   const a = [...list];
@@ -46,18 +46,6 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
   }, [sharedDate]);
 
   const reading = useMemo(() => (dateKey ? getReading(sign, dateKey) : null), [sign, dateKey]);
-
-  // Council view: tarot spread (default) or the plain card stack, remembered per browser.
-  const [view, setView] = useState<View>("spread");
-  useEffect(() => {
-    if (localStorage.getItem(VIEW_KEY) === "cards") setView("cards");
-  }, []);
-  function chooseView(v: View) {
-    setView(v);
-    try {
-      localStorage.setItem(VIEW_KEY, v);
-    } catch {}
-  }
 
   // Dice: swap anyone at the table for someone who isn't. Just for this visit.
   const [rolled, setRolled] = useState<Record<number, string>>({});
@@ -226,7 +214,8 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
               {reading.sky.moonPhaseEmoji} {reading.sky.moonPhaseName} · Moon in {reading.sky.moonSign.name}
               {reading.sky.mercuryRetrograde ? " · ☿ Retrograde" : ""}
             </p>
-            <h1 className="headline">{reading.headline}.</h1>
+            <h1 className="headline">{reading.verdict}.</h1>
+            <p className="because">Because {reading.because}.</p>
             <div className="mood-line">
               <span className={`pill mood-${reading.mood}`}>{MOOD_LABEL[reading.mood]}</span>
               <span className="energy" aria-label={`Energy ${reading.energy} of 5`}>
@@ -235,59 +224,53 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
                 ))}
               </span>
             </div>
-            {reading.horoscope.map((p, i) => (
-              <p className="horoscope" key={i}>
-                {p}
+            {reading.horoscope.map((h) => (
+              <p className="horoscope" key={h.label}>
+                <span className="horoscope-label">{h.label}</span>
+                {h.text}
               </p>
             ))}
           </section>
 
-          <section className="council">
-            <div className="council-head">
-              <h2 className="section-title">What your council says</h2>
-              <div className="view-toggle" role="group" aria-label="Council view">
-                <button type="button" aria-pressed={view === "spread"} onClick={() => chooseView("spread")}>
-                  Tarot
-                </button>
-                <button type="button" aria-pressed={view === "cards"} onClick={() => chooseView("cards")}>
-                  Cards
-                </button>
-              </div>
+          <section className="explain" aria-labelledby="explain-title">
+            <h2 id="explain-title" className="section-title">
+              How we read your day
+            </h2>
+            <div className="explain-body">
+              <SkyWheel you={sign} moon={reading.sky.moonSign} />
+              <ol className="explain-steps">
+                {reading.explain.map((step) => (
+                  <li key={step.title}>
+                    <b>{step.title}</b>
+                    <p>{step.text}</p>
+                  </li>
+                ))}
+              </ol>
             </div>
+            <p className="explain-foot">
+              The council follows the same mood: your patron was born under {sign.name}, and the two guests are picked for what today calls
+              for. Their quotes are real and linked to the source. The horoscope itself is ours, and it&apos;s for fun.
+            </p>
+          </section>
 
-            {view === "spread" ? (
-              <CouncilSpread
-                key={reading.dateKey}
-                council={council}
-                originals={originals}
+          <section className="council">
+            <h2 className="section-title">What your council says</h2>
+            {council.map((seat, i) => (
+              <SeatCard
+                key={i}
+                seat={seat}
+                index={i}
                 sign={sign}
                 isOld={isOld}
-                play={revealed}
                 spin={spin}
                 face={face}
-                flips={flips}
+                pop={flips[i] > 0}
+                original={originals[i]}
                 onRoll={roll}
                 onLanded={landed}
-                onReset={(i) => setSeat(i, null)}
+                onReset={() => setSeat(i, null)}
               />
-            ) : (
-              council.map((seat, i) => (
-                <SeatCard
-                  key={i}
-                  seat={seat}
-                  index={i}
-                  sign={sign}
-                  isOld={isOld}
-                  spin={spin}
-                  face={face}
-                  pop={flips[i] > 0}
-                  original={originals[i]}
-                  onRoll={roll}
-                  onLanded={landed}
-                  onReset={() => setSeat(i, null)}
-                />
-              ))
-            )}
+            ))}
           </section>
 
           <section className="stats">
@@ -327,6 +310,37 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
         </div>
       )}
     </main>
+  );
+}
+
+/** Pill that sits on a card's top edge, half outside it: rolls a new person into that seat. */
+function DieTab({
+  seat,
+  index,
+  spin,
+  face,
+  onRoll,
+}: {
+  seat: CouncilSeat;
+  index: number;
+  spin: SeatSpin | null;
+  face: number;
+  onRoll: (i: number) => void;
+}) {
+  const mine = spin?.seat === index;
+  const role = seat.kind === "patron" ? "patron" : "guest";
+  return (
+    <button
+      type="button"
+      className={`die-tab ${mine ? "is-rolling" : ""}`}
+      onClick={() => onRoll(index)}
+      disabled={!!spin}
+      aria-label={`Roll the dice for a new ${role}`}
+      title={`Roll a new ${role}`}
+    >
+      <Die rolling={mine} face={mine ? face : 5} />
+      <span>{mine ? "Rolling" : "Reroll"}</span>
+    </button>
   );
 }
 

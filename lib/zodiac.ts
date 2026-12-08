@@ -39,8 +39,10 @@ export function signFromLongitude(lon: number): Sign {
 
 export type Theme = "focus" | "opportunity" | "friction" | "flow" | "others" | "adjust";
 
+export type AspectName = "conjunction" | "semi-sextile" | "sextile" | "square" | "trine" | "quincunx" | "opposition";
+
 export interface Aspect {
-  name: string; // astrological name
+  name: AspectName; // astrological name
   verb: string; // "squares", "trines" ...
   theme: Theme;
 }

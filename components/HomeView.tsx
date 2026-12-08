@@ -28,7 +28,6 @@ export default function HomeView() {
       <header className="topbar">
         <span className="brand">FOUNDERSCOPE</span>
         <div className="topbar-right">
-          <span className="topbar-date">{sky ? formatDateKey(sky.dateKey, { month: "short", day: "numeric", year: "numeric" }) : ""}</span>
           <DesignSwitcher />
         </div>
       </header>
@@ -57,9 +56,15 @@ export default function HomeView() {
       </section>
 
       <section aria-labelledby="pick">
-        <h2 id="pick" className="section-title">
-          Pick your sign
-        </h2>
+        <div className="pick-head">
+          <p className="today-date">
+            <span className="today-dot" aria-hidden="true" />
+            {sky ? formatDateKey(sky.dateKey, { weekday: "long", month: "long", day: "numeric", year: "numeric" }) : "\u00a0"}
+          </p>
+          <h2 id="pick" className="section-title">
+            Pick your sign
+          </h2>
+        </div>
         <div className="sign-grid">
           {SIGNS.map((s) => (
             <Link key={s.slug} href={`/${s.slug}`} className="sign-tile">
