@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Changa_One, Chivo_Mono, Instrument_Serif, Inter, Inter_Tight, JetBrains_Mono, Public_Sans } from "next/font/google";
-import { DESIGN_BOOT_SCRIPT } from "@/components/DesignSwitcher";
+import { DEFAULT_DESIGN, DESIGN_BOOT_SCRIPT } from "@/components/DesignSwitcher";
 import Ticker from "@/components/Ticker";
 import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -22,11 +22,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: ["/api/og"] },
 };
 
-export const viewport: Viewport = { themeColor: "#0b0a09", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#fbfaf9", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable} ${display.variable} ${pop.variable} ${focal.variable} ${ui.variable} ${chivo.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable} ${display.variable} ${pop.variable} ${focal.variable} ${ui.variable} ${chivo.variable}`} data-design={DEFAULT_DESIGN} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: DESIGN_BOOT_SCRIPT }} />
       </head>

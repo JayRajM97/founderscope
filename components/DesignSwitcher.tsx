@@ -3,20 +3,25 @@
 import { useEffect, useState } from "react";
 
 export const DESIGNS = [
-  { id: "board", label: "Default" },
   { id: "storybook", label: "Storybook" },
+  { id: "board", label: "Classic" },
   { id: "sunny", label: "Pop-up" },
   { id: "pixel", label: "Pixel" },
 ] as const;
 
 export type DesignId = (typeof DESIGNS)[number]["id"];
 export const DESIGN_KEY = "fs-design";
+/** What a first-time visitor sees. The page is server-rendered with this already applied. */
+export const DEFAULT_DESIGN: DesignId = "storybook";
 
-/** Runs before first paint (see layout) so the saved design never flashes the wrong theme. */
-export const DESIGN_BOOT_SCRIPT = `try{var d=localStorage.getItem("${DESIGN_KEY}");if(d==="storybook"||d==="sunny"||d==="pixel")document.documentElement.dataset.design=d}catch(e){}`;
+/**
+ * Runs before first paint (see layout) so a saved choice never flashes the default theme.
+ * "board" (Classic) is the stylesheet's base theme, so it means removing the attribute.
+ */
+export const DESIGN_BOOT_SCRIPT = `try{var d=localStorage.getItem("${DESIGN_KEY}"),h=document.documentElement;if(d==="board")delete h.dataset.design;else if(d==="storybook"||d==="sunny"||d==="pixel")h.dataset.design=d}catch(e){}`;
 
 export default function DesignSwitcher() {
-  const [design, setDesign] = useState<DesignId>("board");
+  const [design, setDesign] = useState<DesignId>(DEFAULT_DESIGN);
 
   useEffect(() => {
     const current = document.documentElement.dataset.design;

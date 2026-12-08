@@ -13,6 +13,6 @@ export function useDesign(): string {
   return useSyncExternalStore(
     subscribe,
     () => document.documentElement.dataset.design ?? "board",
-    () => "board",
+    () => "storybook", // matches the server-rendered default (see DEFAULT_DESIGN)
   );
 }
