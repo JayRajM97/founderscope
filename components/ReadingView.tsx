@@ -13,8 +13,9 @@ import SignEmblem from "./SignEmblem";
 import SkyWheel from "./SkyWheel";
 import { Die, PhotoCredit, SlotPhoto, Spin } from "./Avatar";
 import { ADVISORS, Advisor, formatBirthday } from "@/lib/advisors";
-import { addDays, CouncilSeat, formatDateKey, getReading, MOOD_LABEL, rolledSeat, rollCandidates } from "@/lib/reading";
+import { addDays, CouncilSeat, formatDateKey, getReading, MOOD_LABEL, Reading, rolledSeat, rollCandidates } from "@/lib/reading";
 import { isDateKey, localDateKey } from "@/lib/sky";
+import { setSoundOn, soundOn, subscribeSound, unlock } from "@/lib/flapSound";
 import { Sign, SIGNS, signBySlug } from "@/lib/zodiac";
 
 const CELLS = 16;
@@ -102,11 +103,39 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
   }, [spin]);
 
   const isOld = !!(dateKey && today && dateKey !== today);
-  const revealed = skip || rowsDone >= 4;
+  // Once the reading is shown it stays shown, even while the board replays.
+  const [shown, setShown] = useState(false);
+  const revealed = shown || skip || rowsDone >= 4;
+  useEffect(() => {
+    if (skip || rowsDone >= 4) setShown(true);
+  }, [skip, rowsDone]);
+
+  // Board sound: on by default, remembered per browser. Turning it on replays the board so you hear it.
+  const [sound, setSound] = useState(true);
+  const [replay, setReplay] = useState(0);
+  useEffect(() => {
+    setSound(soundOn());
+    const off = subscribeSound(() => setSound(soundOn()));
+    return () => {
+      off();
+    };
+  }, []);
+  function toggleSound() {
+    const next = !sound;
+    setSoundOn(next);
+    if (next) {
+      unlock();
+      setSkip(false);
+      setRowsDone(0);
+      setReplay((n) => n + 1);
+    }
+  }
 
   function goTo(next: string) {
     if (!today || next > today) return;
     setRowsDone(0);
+    setShown(false);
+    setSkip(false);
     setDateKey(next);
     setRolled({});
     setFlips([0, 0, 0]);
@@ -160,15 +189,30 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
             <SignIcon sign={sign} className="board-glyph" /> {sign.name.toUpperCase()} ·{" "}
             {isOld && dateKey ? `${formatDateKey(dateKey, { month: "short", day: "numeric" }).toUpperCase()} COUNCIL` : "TODAY'S COUNCIL"}
           </span>
-          {!revealed && reading && (
-            <button className="skip" onClick={() => setSkip(true)}>
-              Skip ▸
+          <span className="board-actions">
+            <button
+              type="button"
+              className="skip sound-btn"
+              onClick={toggleSound}
+              aria-pressed={sound}
+              aria-label={sound ? "Mute the board" : "Turn board sound on"}
+              title={sound ? "Mute" : "Sound on (replays the board)"}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
+                {sound ? <path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" /> : <path d="m16 9.5 5 5m0-5-5 5" />}
+              </svg>
             </button>
-          )}
+            {!revealed && reading && (
+              <button className="skip" onClick={() => setSkip(true)}>
+                Skip ▸
+              </button>
+            )}
+          </span>
         </div>
 
         {reading ? (
-          <div className="board-rows" key={reading.dateKey}>
+          <div className="board-rows" key={`${reading.dateKey}:${replay}`}>
             <div className="board-row">
               <span className="row-label">FORECAST</span>
               <SplitFlap text={MOOD_LABEL[reading.mood].replace("'", "")} cells={CELLS} tone="amber" skip={skip} onDone={done} />
@@ -203,6 +247,8 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
             </p>
           )}
 
+          <TodayGlance reading={reading} isOld={isOld} />
+
           <section className="forecast">
             <Mascots variant="small" />
             <PopupScene variant="small" />
@@ -232,10 +278,14 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
             ))}
           </section>
 
-          <section className="explain" aria-labelledby="explain-title">
-            <h2 id="explain-title" className="section-title">
-              How we read your day
-            </h2>
+          <details className="explain">
+            <summary>
+              <span className="explain-summary">
+                <h2 className="section-title">How we read your day</h2>
+                <span className="explain-sub">The astronomy and astrology behind your reading, step by step</span>
+              </span>
+              <span className="explain-chevron" aria-hidden="true" />
+            </summary>
             <div className="explain-body">
               <SkyWheel you={sign} moon={reading.sky.moonSign} />
               <ol className="explain-steps">
@@ -251,7 +301,16 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
               The council follows the same mood: your patron was born under {sign.name}, and the two guests are picked for what today calls
               for. Their quotes are real and linked to the source. The horoscope itself is ours, and it&apos;s for fun.
             </p>
-          </section>
+            <p className="explain-foot explain-source">
+              <b>Where the data comes from.</b> The Sun, Moon and Mercury positions are calculated right in your browser with{" "}
+              <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener noreferrer">
+                Astronomy Engine
+              </a>
+              , an open-source astronomy library accurate to about an arcminute, for noon UTC on the date. Signs use the standard (tropical)
+              zodiac. Lucky number, power hour and the rest are a dice roll seeded by the date and your sign, so every {sign.name} sees the
+              same ones all day.
+            </p>
+          </details>
 
           <section className="council">
             <h2 className="section-title">What your council says</h2>
@@ -273,31 +332,6 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
             ))}
           </section>
 
-          <section className="stats">
-            <div className="stat">
-              <span className="stat-label">Lucky number</span>
-              <span className="stat-value">{reading.luckyNumber}</span>
-            </div>
-            <div className="stat">
-              <span className="stat-label">Power hour</span>
-              <span className="stat-value">{reading.powerHour}</span>
-            </div>
-            <div className="stat">
-              <span className="stat-label">Lucky metric</span>
-              <span className="stat-value">{reading.luckyMetric}</span>
-            </div>
-            <div className="stat">
-              <span className="stat-label">Co-founder match</span>
-              <span className="stat-value">
-                <SignIcon sign={reading.cofounder} /> {reading.cofounder.name}
-              </span>
-            </div>
-            <div className="stat stat-wide">
-              <span className="stat-label">Avoid today</span>
-              <span className="stat-value">{reading.avoid}</span>
-            </div>
-          </section>
-
           <ShareBar reading={reading} />
 
           <nav className="other-signs" aria-label="Other signs">
@@ -310,6 +344,64 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
         </div>
       )}
     </main>
+  );
+}
+
+const GLANCE_ICONS = {
+  number: "M9.5 3.5 7.5 20.5M16.5 3.5l-2 17M4 8.5h16.5M3.5 15.5H20",
+  clock: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3.5 2",
+  metric: "M3.5 20.5h17M6 15.5l4-4.5 3 3 6-7M15 7h4v4",
+  match: "M8.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM15.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2.5 20c0-3.3 2.7-6 6-6 1.4 0 2.6.5 3.5 1.2M21.5 20c0-3.3-2.7-6-6-6-1.4 0-2.6.5-3.5 1.2",
+  avoid: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM5.6 5.6l12.8 12.8",
+};
+
+function GlanceIcon({ d }: { d: string }) {
+  return (
+    <span className="glance-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d={d} />
+      </svg>
+    </span>
+  );
+}
+
+/** The fun numbers, right under the board: what each one is and what to do with it. */
+function TodayGlance({ reading, isOld }: { reading: Reading; isOld: boolean }) {
+  const day = isOld ? "that day" : "today";
+  const items = [
+    { key: "number", tint: 0, label: "Lucky number", value: <>{reading.luckyNumber}</>, hint: "Use it when you have to pick: a price, a version, a table." },
+    { key: "clock", tint: 1, label: "Power hour", value: <>{reading.powerHour}</>, hint: `Your sharpest hour ${day}. Guard it for the hard thing.` },
+    { key: "metric", tint: 2, label: "Lucky metric", value: <>{reading.luckyMetric}</>, hint: `The number to look at first ${day}.` },
+    {
+      key: "match",
+      tint: 3,
+      label: "Team up with",
+      value: <>{reading.cofounder.name}</>,
+      hint: `The sign that pairs best with yours ${day}.`,
+    },
+  ] as const;
+  return (
+    <section className="glance" aria-label={`${reading.sign.name} at a glance`}>
+      <div className="glance-grid">
+        {items.map((it) => (
+          <div className="stat glance-tile" key={it.key} data-tint={it.tint}>
+            <div className="glance-top">
+              <GlanceIcon d={GLANCE_ICONS[it.key]} />
+              <span className="stat-label">{it.label}</span>
+            </div>
+            <span className="stat-value">{it.value}</span>
+            <span className="glance-hint">{it.hint}</span>
+          </div>
+        ))}
+        <div className="stat glance-tile glance-avoid" data-tint={4}>
+          <GlanceIcon d={GLANCE_ICONS.avoid} />
+          <div>
+            <span className="stat-label">Avoid {day}</span>
+            <span className="stat-value">{reading.avoid}</span>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { flapLand, flapTick } from "@/lib/flapSound";
 
 const CHARSET = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 
@@ -34,18 +35,20 @@ export default function SplitFlap({ text, cells, delay = 0, skip = false, tone =
     let interval: ReturnType<typeof setInterval> | undefined;
     const start = setTimeout(() => {
       interval = setInterval(() => {
-        let active = false;
+        let active = 0;
         for (let i = 0; i < cells; i++) {
           if (remaining[i] <= 0) continue;
           remaining[i]--;
-          active = true;
+          active++;
           counts[i]++;
           current[i] = remaining[i] === 0 ? target[i] : CHARSET[1 + Math.floor(Math.random() * (CHARSET.length - 1))];
         }
         setChars([...current]);
         setTicks([...counts]);
-        if (!active) {
+        if (active) flapTick(active);
+        else {
           clearInterval(interval);
+          flapLand();
           doneRef.current?.();
         }
       }, 55);

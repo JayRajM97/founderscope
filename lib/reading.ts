@@ -53,34 +53,78 @@ const THEME_TO_MOOD: Record<Theme, Mood> = {
 
 const MOOD_TEXT: Record<Mood, string[]> = {
   caution: [
-    "Be careful today. It's not the day for big risks, bold pivots or signing anything you can't undo.",
-    "Double-check before you commit: re-read the contract, re-run the numbers and save the big bet for another day.",
-    "Protect what's already working instead of chasing something new.",
+    "Go gently today. It isn't a day for big risks, bold pivots or signing anything you can't take back, and that's okay.",
+    "Today asks you to double-check before you commit. Re-read the contract, run the numbers one more time and let the big bet wait a day or two.",
+    "Today is better for protecting what's working than for chasing what might. Holding steady is a real choice, not a lack of ambition.",
   ],
   opportunity: [
-    "Watch for small, unexpected chances today. Say yes to the intro, the side conversation, the odd request.",
-    "Good things may show up quietly today: a cold email, a stray idea, a chat after a meeting. Follow up on them.",
-    "Leave some room in your calendar today. Chances need space to land.",
+    "Keep your eyes open today. Something small and unexpected could turn out to matter: an intro, a side conversation, an odd request you'd normally ignore.",
+    "Good things may arrive quietly today. A cold email, a half-formed idea, a chat in the hallway after a meeting. Notice them, and follow up.",
+    "Leave a little room in your day. Chances need somewhere to land, and a calendar packed wall to wall doesn't give them one.",
   ],
   go: [
-    "A good day to push the ambitious thing forward. Things should go more smoothly than usual.",
-    "Ship it, pitch it, ask for it. Whatever you've been sitting on, today is a good day to do it.",
-    "Things flow easily today, so aim a little higher than feels comfortable.",
+    "This is a good day to push the ambitious thing forward. Things should move more easily than usual, so trust the momentum.",
+    "Whatever you've been sitting on, today is a good day to let it out. Ship it, pitch it, ask for it. The worst case is smaller than it feels.",
+    "Things flow today, so aim a little higher than feels comfortable. You're more ready than you think.",
   ],
   focus: [
-    "Pick one important thing and go deep on it. Ignore the noise.",
-    "Depth beats breadth today. Close the tabs, mute the chats and give one problem your full attention.",
-    "Your focus is strong today. Spend it on the work only you can do.",
+    "Today rewards going deep. Pick the one thing that matters most and give it your full attention, even if everything else has to wait.",
+    "Depth beats breadth today. Close the tabs, mute the group chats and sit with one problem long enough for it to give way.",
+    "Your focus is strong today. Spend it on the work only you can do, and let the rest be someone else's problem for a few hours.",
   ],
   people: [
-    "Today goes better with other people: co-founders, customers, partners, or the person you've been meaning to call.",
-    "Don't solve it alone today. Ask for help, pair up on the hard problem or get a second opinion.",
-    "Spend today on relationships. Listen more than you pitch.",
+    "Today goes better with other people: a co-founder, a customer, a friend, or the person you keep meaning to call. You don't have to figure it all out on your own.",
+    "Don't carry it alone today. Ask for help, pair up on the hard problem or just talk it through with someone you trust. A second brain will get you there faster.",
+    "Today is a day for relationships. Listen more than you pitch, and ask one more question than feels natural. People will tell you what you need to hear.",
   ],
   reset: [
-    "Today feels a little off. Not bad, just awkward. Fix and adjust instead of speeding up.",
-    "Something needs adjusting. Step back, question one assumption and come back sharper tomorrow.",
-    "Mixed signals today. Tidy up, rethink and drop what no longer fits.",
+    "Today might feel a little off. Not bad, just slightly out of step. It's a better day for adjusting than for speeding up.",
+    "Something wants adjusting. Step back, question one assumption you've stopped noticing and come back sharper tomorrow.",
+    "The signals are mixed today, and that's fine. Use the time to tidy up, rethink and let go of something that no longer fits.",
+  ],
+};
+
+/** Ties the sign's personality back to the day's mood. */
+const TRAIT_TAIL: Record<Mood, string> = {
+  caution: "On a day like this, it's worth slowing that instinct down a little.",
+  opportunity: "That instinct could be exactly what helps you spot today's opening.",
+  go: "Today, that instinct has room to run.",
+  focus: "Today, point all of it at one thing.",
+  people: "Today, it'll go further if you bring someone else in.",
+  reset: "Today, it's okay to pause and adjust.",
+};
+
+/** One small, concrete thing to do. */
+const MOOD_ACTION: Record<Mood, string[]> = {
+  caution: [
+    "Before you send or sign anything important, sleep on it.",
+    "Write down the one risk you've been avoiding thinking about, and one way to make it smaller.",
+    "Check your runway or your key numbers, just so you know where you stand.",
+  ],
+  opportunity: [
+    "Reply to the message you've been putting off. It might be the one.",
+    "Say yes to one small thing you'd normally decline.",
+    "Send one short email to someone you admire. Three sentences is plenty.",
+  ],
+  go: [
+    "Ship the thing you've been polishing. Done beats perfect today.",
+    "Ask for something you want: the intro, the meeting, the yes.",
+    "Put the launch date on the calendar and tell one person about it.",
+  ],
+  focus: [
+    "Block two hours with no meetings and no notifications, and protect them.",
+    "Pick one problem and write down what 'solved' looks like before you start.",
+    "Turn off notifications until lunch and see how much you get done.",
+  ],
+  people: [
+    "Message one person you haven't spoken to in a while, just to check in.",
+    "Ask a teammate what's getting in their way, then listen to the whole answer.",
+    "Get a second opinion on the decision you've been chewing on.",
+  ],
+  reset: [
+    "Cancel one meeting that doesn't need you and use the time to think.",
+    "Write down one assumption you're making, and ask whether it's still true.",
+    "Clear out one thing: a stale task, an old doc, a project you've outgrown.",
   ],
 };
 
@@ -111,18 +155,18 @@ const SIGN_MEANING: string[] = [
 ];
 
 const MOON_WEATHER: string[] = [
-  "Speed beats polish today. Ship the small thing before lunch.",
-  "Boring, repeatable work pays off more than flashy moves.",
-  "Great for brainstorming and conversations, harder for focus.",
-  "Check in on your team and protect your runway.",
-  "Show your work: demo it, post it, present it.",
-  "Fix bugs, tidy the docs, sweat the small stuff.",
-  "A good day for negotiations and co-founder talks.",
-  "Go deep, keep it quiet, have the hard conversation.",
-  "Step back and write down where this is going in ten years.",
-  "Look at the numbers, set milestones, do the unglamorous work.",
-  "The odd idea deserves a closer look today.",
-  "Good for design and taste, bad for spreadsheets.",
+  "That tends to make everyone a bit more impatient and a bit braver. Speed beats polish today, so ship the small thing before lunch.",
+  "That slows the day down in a good way. Steady, repeatable work pays off more than flashy moves.",
+  "That makes for a chatty, restless day. Great for brainstorming and good conversations, harder for long stretches of focus.",
+  "That makes people a little more sensitive than usual. Check in on your team, and look after your runway and yourself.",
+  "That brings out the urge to be seen. It's a good day to show your work: demo it, post it, present it.",
+  "That sharpens everyone's eye for detail. Fix the bugs, tidy the docs and sweat the small stuff nobody else will.",
+  "That makes people more open to meeting in the middle. A good day for negotiations, deals and honest co-founder talks.",
+  "That turns the volume down and the intensity up. Go deep, keep it quiet and have the hard conversation you've been putting off.",
+  "That pulls everyone's attention toward the horizon. Step back from the daily grind and write down where this is all going in ten years.",
+  "That puts everyone in a serious, get-it-done mood. Look at the numbers, set milestones and do the unglamorous work.",
+  "That makes the unusual feel a little more possible. The odd idea you keep dismissing deserves a closer look today.",
+  "That softens the edges of the day. Good for design, taste and intuition, not so good for spreadsheets.",
 ];
 
 /** What the phase suggests you do. */
@@ -317,20 +361,27 @@ export function getReading(sign: Sign, dateKey: string, sky: Sky = getSky(dateKe
       : `Moon in ${sky.moonSign.name} ${aspect.verb} your ${sign.name} sun`;
 
   const moon = sky.moonSign;
+  // Extra wording gets its own seed so the council and lucky numbers never shift when copy changes.
+  const w = rng(`${dateKey}:${sign.slug}:words`);
+  const article = /^[AEIOU]/.test(sign.name) ? "an" : "a";
   const horoscope = [
     {
       label: "What it means for you",
-      text: `${pick(r, MOOD_TEXT[mood])} (As ${/^[AEIOU]/.test(sign.name) ? "an" : "a"} ${sign.name}, you ${sign.trait}.)`,
+      text: `${pick(r, MOOD_TEXT[mood])} You're ${article} ${sign.name}, so you ${sign.trait}. ${TRAIT_TAIL[mood]}`,
     },
     {
       label: "The mood of the day",
       text: `The Moon is in ${moon.name}, the sign of ${SIGN_MEANING[moon.index]}. ${MOON_WEATHER[moon.index]} ${PHASE_TEXT[sky.moonPhaseName]}`,
     },
+    {
+      label: "If you do one thing today",
+      text: pick(w, MOOD_ACTION[mood]),
+    },
   ];
   if (sky.mercuryRetrograde) {
     horoscope.push({
       label: "Heads up",
-      text: "Mercury is retrograde, which astrologers blame for mix-ups. Re-read before you send, deploy or sign.",
+      text: "Mercury is retrograde right now, which astrologers blame for crossed wires and tech hiccups. Believe it or not, re-reading before you send, deploy or sign never hurts.",
     });
   }
 
