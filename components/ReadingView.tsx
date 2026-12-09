@@ -308,13 +308,14 @@ export default function ReadingView({ slug, sharedDate }: { slug: string; shared
               for. Their quotes are real and linked to the source. The horoscope itself is ours, and it&apos;s for fun.
             </p>
             <p className="explain-foot explain-source">
-              <b>Where the data comes from.</b> The Sun, Moon and Mercury positions are calculated right in your browser with{" "}
+              <b>Where the data comes from.</b> The Sun, Moon, Mercury, Venus and Mars positions are calculated right in your browser with{" "}
               <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener noreferrer">
                 Astronomy Engine
               </a>
               , an open-source astronomy library accurate to about an arcminute, for noon UTC on the date. Signs use the standard (tropical)
-              zodiac. Lucky number, power hour and the rest are a dice roll seeded by the date and your sign, so every {sign.name} sees the
-              same ones all day.
+              zodiac. The words come from a large set of lines we wrote, picked by the sky and stepped along one line per day, so you never
+              get yesterday&apos;s forecast again. Lucky number, power hour and the rest are a dice roll seeded by the date and your sign,
+              so every {sign.name} sees the same ones all day.
             </p>
           </details>
 

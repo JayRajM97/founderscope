@@ -1,5 +1,6 @@
 import { ADVISORS, Advisor, Mood, Quote, patronsOf } from "./advisors";
-import { getSky, Sky } from "./sky";
+import { MARS_LINE, MERCURY_RX, MOOD_ACTION, MOOD_TEXT, MOON_WEATHER, SEASON_LINE, SIGN_TRAITS, TRAIT_TAIL, VENUS_LINE, WEEKDAY } from "./copy";
+import { getSky, noonUtc, Sky } from "./sky";
 import { aspectBetween, Aspect, AspectName, harmony, Sign, SIGNS, Theme } from "./zodiac";
 
 // ---------- deterministic randomness (same sign + same day = same reading) ----------
@@ -31,6 +32,20 @@ function pick<T>(r: () => number, list: T[]): T {
   return list[Math.floor(r() * list.length)];
 }
 
+/** Whole days since 1970, so consecutive dates are consecutive numbers. */
+function dayNumber(dateKey: string): number {
+  return Math.round(noonUtc(dateKey).getTime() / 86400000);
+}
+
+/**
+ * Walk through a list one step per day, starting at a spot set by `salt` (sign + slot).
+ * Unlike a dice roll, this never shows the same line two days running and only comes
+ * back to a line after the whole list has gone by.
+ */
+function rotate<T>(list: T[], dateKey: string, salt: string): T {
+  return list[(hash(salt) + dayNumber(dateKey)) % list.length];
+}
+
 // ---------- copy ----------
 
 export const MOOD_LABEL: Record<Mood, string> = {
@@ -49,83 +64,6 @@ const THEME_TO_MOOD: Record<Theme, Mood> = {
   flow: "go",
   others: "people",
   adjust: "reset",
-};
-
-const MOOD_TEXT: Record<Mood, string[]> = {
-  caution: [
-    "Go gently today. It isn't a day for big risks, bold pivots or signing anything you can't take back, and that's okay.",
-    "Today asks you to double-check before you commit. Re-read the contract, run the numbers one more time and let the big bet wait a day or two.",
-    "Today is better for protecting what's working than for chasing what might. Holding steady is a real choice, not a lack of ambition.",
-  ],
-  opportunity: [
-    "Keep your eyes open today. Something small and unexpected could turn out to matter: an intro, a side conversation, an odd request you'd normally ignore.",
-    "Good things may arrive quietly today. A cold email, a half-formed idea, a chat in the hallway after a meeting. Notice them, and follow up.",
-    "Leave a little room in your day. Chances need somewhere to land, and a calendar packed wall to wall doesn't give them one.",
-  ],
-  go: [
-    "This is a good day to push the ambitious thing forward. Things should move more easily than usual, so trust the momentum.",
-    "Whatever you've been sitting on, today is a good day to let it out. Ship it, pitch it, ask for it. The worst case is smaller than it feels.",
-    "Things flow today, so aim a little higher than feels comfortable. You're more ready than you think.",
-  ],
-  focus: [
-    "Today rewards going deep. Pick the one thing that matters most and give it your full attention, even if everything else has to wait.",
-    "Depth beats breadth today. Close the tabs, mute the group chats and sit with one problem long enough for it to give way.",
-    "Your focus is strong today. Spend it on the work only you can do, and let the rest be someone else's problem for a few hours.",
-  ],
-  people: [
-    "Today goes better with other people: a co-founder, a customer, a friend, or the person you keep meaning to call. You don't have to figure it all out on your own.",
-    "Don't carry it alone today. Ask for help, pair up on the hard problem or just talk it through with someone you trust. A second brain will get you there faster.",
-    "Today is a day for relationships. Listen more than you pitch, and ask one more question than feels natural. People will tell you what you need to hear.",
-  ],
-  reset: [
-    "Today might feel a little off. Not bad, just slightly out of step. It's a better day for adjusting than for speeding up.",
-    "Something wants adjusting. Step back, question one assumption you've stopped noticing and come back sharper tomorrow.",
-    "The signals are mixed today, and that's fine. Use the time to tidy up, rethink and let go of something that no longer fits.",
-  ],
-};
-
-/** Ties the sign's personality back to the day's mood. */
-const TRAIT_TAIL: Record<Mood, string> = {
-  caution: "On a day like this, it's worth slowing that instinct down a little.",
-  opportunity: "That instinct could be exactly what helps you spot today's opening.",
-  go: "Today, that instinct has room to run.",
-  focus: "Today, point all of it at one thing.",
-  people: "Today, it'll go further if you bring someone else in.",
-  reset: "Today, it's okay to pause and adjust.",
-};
-
-/** One small, concrete thing to do. */
-const MOOD_ACTION: Record<Mood, string[]> = {
-  caution: [
-    "Before you send or sign anything important, sleep on it.",
-    "Write down the one risk you've been avoiding thinking about, and one way to make it smaller.",
-    "Check your runway or your key numbers, just so you know where you stand.",
-  ],
-  opportunity: [
-    "Reply to the message you've been putting off. It might be the one.",
-    "Say yes to one small thing you'd normally decline.",
-    "Send one short email to someone you admire. Three sentences is plenty.",
-  ],
-  go: [
-    "Ship the thing you've been polishing. Done beats perfect today.",
-    "Ask for something you want: the intro, the meeting, the yes.",
-    "Put the launch date on the calendar and tell one person about it.",
-  ],
-  focus: [
-    "Block two hours with no meetings and no notifications, and protect them.",
-    "Pick one problem and write down what 'solved' looks like before you start.",
-    "Turn off notifications until lunch and see how much you get done.",
-  ],
-  people: [
-    "Message one person you haven't spoken to in a while, just to check in.",
-    "Ask a teammate what's getting in their way, then listen to the whole answer.",
-    "Get a second opinion on the decision you've been chewing on.",
-  ],
-  reset: [
-    "Cancel one meeting that doesn't need you and use the time to think.",
-    "Write down one assumption you're making, and ask whether it's still true.",
-    "Clear out one thing: a stale task, an old doc, a project you've outgrown.",
-  ],
 };
 
 /** The day's verdict in one plain sentence: the big headline on the reading page. */
@@ -152,21 +90,6 @@ const SIGN_MEANING: string[] = [
   "ambition, discipline and structure",
   "originality and doing things differently",
   "imagination and intuition",
-];
-
-const MOON_WEATHER: string[] = [
-  "That tends to make everyone a bit more impatient and a bit braver. Speed beats polish today, so ship the small thing before lunch.",
-  "That slows the day down in a good way. Steady, repeatable work pays off more than flashy moves.",
-  "That makes for a chatty, restless day. Great for brainstorming and good conversations, harder for long stretches of focus.",
-  "That makes people a little more sensitive than usual. Check in on your team, and look after your runway and yourself.",
-  "That brings out the urge to be seen. It's a good day to show your work: demo it, post it, present it.",
-  "That sharpens everyone's eye for detail. Fix the bugs, tidy the docs and sweat the small stuff nobody else will.",
-  "That makes people more open to meeting in the middle. A good day for negotiations, deals and honest co-founder talks.",
-  "That turns the volume down and the intensity up. Go deep, keep it quiet and have the hard conversation you've been putting off.",
-  "That pulls everyone's attention toward the horizon. Step back from the daily grind and write down where this is all going in ten years.",
-  "That puts everyone in a serious, get-it-done mood. Look at the numbers, set milestones and do the unglamorous work.",
-  "That makes the unusual feel a little more possible. The odd idea you keep dismissing deserves a closer look today.",
-  "That softens the edges of the day. Good for design, taste and intuition, not so good for spreadsheets.",
 ];
 
 /** What the phase suggests you do. */
@@ -303,9 +226,12 @@ export interface Reading {
   cofounder: Sign;
 }
 
-function chooseQuote(r: () => number, a: Advisor, mood: Mood): Quote | undefined {
-  const matching = a.quotes.filter((q) => q.moods.includes(mood));
-  return matching.length ? pick(r, matching) : undefined;
+/** A quote that fits the mood, rotating daily so a founder doesn't repeat themselves. */
+function chooseQuote(dateKey: string, a: Advisor, mood: Mood, salt = "", avoid?: Set<string>): Quote | undefined {
+  let matching = a.quotes.filter((q) => q.moods.includes(mood));
+  const fresh = avoid ? matching.filter((q) => !avoid.has(q.text)) : matching;
+  if (fresh.length) matching = fresh;
+  return matching.length ? rotate(matching, dateKey, `${a.id}:${mood}:${salt}`) : undefined;
 }
 
 function whyGuest(a: Advisor, sign: Sign, sky: Sky, mood: Mood): string {
@@ -326,7 +252,11 @@ function secondaryMood(sky: Sky, primary: Mood, r: () => number): Mood {
   return m;
 }
 
-export function getReading(sign: Sign, dateKey: string, sky: Sky = getSky(dateKey)): Reading {
+export function getReading(sign: Sign, dateKey: string, sky: Sky = getSky(dateKey), lookBack = 3): Reading {
+  // Quotes this sign saw yesterday, so a founder who sits on the council two days running says something new.
+  // (Yesterday's reading follows the same rule, so we look back a few days to get its quotes exactly right.)
+  const yesterday =
+    lookBack > 0 ? new Set(getReading(sign, addDays(dateKey, -1), undefined, lookBack - 1).council.map((c) => c.quote.text)) : undefined;
   const r = rng(`${dateKey}:${sign.slug}`);
   const aspect = aspectBetween(sign, sky.moonSign);
   const mood = THEME_TO_MOOD[aspect.theme];
@@ -335,7 +265,8 @@ export function getReading(sign: Sign, dateKey: string, sky: Sky = getSky(dateKe
   // Patron: someone born under your sign. Signs with two patrons alternate.
   const patrons = patronsOf(sign);
   const patron = patrons[hash(dateKey + sign.slug) % patrons.length];
-  const patronQuote = chooseQuote(r, patron, mood) ?? chooseQuote(r, patron, secondMood) ?? pick(r, patron.quotes);
+  const patronQuote =
+    chooseQuote(dateKey, patron, mood, sign.slug, yesterday) ?? chooseQuote(dateKey, patron, secondMood, sign.slug, yesterday) ?? rotate(patron.quotes, dateKey, patron.id);
 
   const council: CouncilSeat[] = [
     { advisor: patron, quote: patronQuote, kind: "patron", mood, why: `Patron of ${sign.name}, born ${patron.born.slice(0, 4)}.` },
@@ -352,7 +283,7 @@ export function getReading(sign: Sign, dateKey: string, sky: Sky = getSky(dateKe
     const guest = candidates[0]?.a;
     if (!guest) continue;
     used.add(guest.id);
-    council.push({ advisor: guest, quote: chooseQuote(r, guest, m)!, kind: "guest", mood: m, why: whyGuest(guest, sign, sky, m) });
+    council.push({ advisor: guest, quote: chooseQuote(dateKey, guest, m, sign.slug, yesterday)!, kind: "guest", mood: m, why: whyGuest(guest, sign, sky, m) });
   }
 
   const headline =
@@ -361,27 +292,55 @@ export function getReading(sign: Sign, dateKey: string, sky: Sky = getSky(dateKe
       : `Moon in ${sky.moonSign.name} ${aspect.verb} your ${sign.name} sun`;
 
   const moon = sky.moonSign;
-  // Extra wording gets its own seed so the council and lucky numbers never shift when copy changes.
-  const w = rng(`${dateKey}:${sign.slug}:words`);
   const article = /^[AEIOU]/.test(sign.name) ? "an" : "a";
+  const day = dayNumber(dateKey);
+  const key = sign.slug;
+
+  // Where the Moon is in its ~2½-day visit to a sign: just arrived, settled in, or about to leave.
+  const stage = sky.moonDegree < 10 ? 0 : sky.moonDegree < 20 ? 1 : 2;
+  const nextSign = SIGNS[(moon.index + 1) % 12];
+  const moonIntro = [
+    `The Moon has just moved into ${moon.name}, the sign of ${SIGN_MEANING[moon.index]}.`,
+    `The Moon is in ${moon.name}, the sign of ${SIGN_MEANING[moon.index]}.`,
+    `The Moon is finishing its stay in ${moon.name}, the sign of ${SIGN_MEANING[moon.index]}, and moves into ${nextSign.name} next.`,
+  ][stage];
+  const lit = Math.round(sky.moonIllumination * 100);
+  const litLine = lit >= 99 || lit <= 1 ? "" : ` Tonight it's ${lit}% lit${sky.waxing ? " and growing" : " and shrinking"}.`;
+
+  // A rotating extra: the season, then Venus, then Mars, one per day.
+  const extras = [
+    SEASON_LINE[aspectBetween(sign, sky.sunSign).name](sky.sunSign.name, sign.name),
+    VENUS_LINE[aspectBetween(sign, sky.venusSign).name](sky.venusSign.name),
+    MARS_LINE[aspectBetween(sign, sky.marsSign).name](sky.marsSign.name),
+  ];
+  const weekday = noonUtc(dateKey).getUTCDay();
+
   const horoscope = [
     {
       label: "What it means for you",
-      text: `${pick(r, MOOD_TEXT[mood])} You're ${article} ${sign.name}, so you ${sign.trait}. ${TRAIT_TAIL[mood]}`,
+      text: `${rotate(MOOD_TEXT[mood], dateKey, `${key}:text:${mood}`)} You're ${article} ${sign.name}, so you ${rotate(
+        SIGN_TRAITS[sign.index],
+        dateKey,
+        `${key}:trait`,
+      )}. ${rotate(TRAIT_TAIL[mood], dateKey, `${key}:tail:${mood}`)}`,
     },
     {
       label: "The mood of the day",
-      text: `The Moon is in ${moon.name}, the sign of ${SIGN_MEANING[moon.index]}. ${MOON_WEATHER[moon.index]} ${PHASE_TEXT[sky.moonPhaseName]}`,
+      text: `${moonIntro} ${MOON_WEATHER[moon.index][stage]} ${PHASE_TEXT[sky.moonPhaseName]}${litLine}`,
+    },
+    {
+      label: "Also today",
+      text: `${rotate(WEEKDAY[weekday], dateKey, `${key}:weekday`)} ${extras[(hash(key) + day) % extras.length]}`,
     },
     {
       label: "If you do one thing today",
-      text: pick(w, MOOD_ACTION[mood]),
+      text: rotate(MOOD_ACTION[mood], dateKey, `${key}:action:${mood}`),
     },
   ];
   if (sky.mercuryRetrograde) {
     horoscope.push({
       label: "Heads up",
-      text: "Mercury is retrograde right now, which astrologers blame for crossed wires and tech hiccups. Believe it or not, re-reading before you send, deploy or sign never hurts.",
+      text: rotate(MERCURY_RX, dateKey, `${key}:mercury`),
     });
   }
 
@@ -403,6 +362,10 @@ export function getReading(sign: Sign, dateKey: string, sky: Sky = getSky(dateKe
       text: PHASE_FACT[sky.moonPhaseName],
     },
   ];
+  explain.push({
+    title: `Also in the sky: ${sky.sunSign.name} season, Venus in ${sky.venusSign.name}, Mars in ${sky.marsSign.name}`,
+    text: `The Sun's sign sets the season and changes monthly. Venus (people, money, taste) and Mars (drive, energy) move more slowly, changing sign every few weeks. We rotate one of the three into "Also today".`,
+  });
   if (sky.mercuryRetrograde) {
     explain.push({
       title: "Mercury: retrograde",
@@ -468,12 +431,12 @@ export function rollCandidates(council: CouncilSeat[]): Advisor[] {
  */
 export function rolledSeat(reading: Reading, index: number, advisor: Advisor): CouncilSeat {
   const base = reading.council[index];
-  const r = rng(`${reading.dateKey}:${reading.sign.slug}:roll:${index}:${advisor.id}`);
+  const salt = `${reading.sign.slug}:roll:${index}`;
   const quote =
-    chooseQuote(r, advisor, base.mood) ??
-    chooseQuote(r, advisor, reading.mood) ??
-    chooseQuote(r, advisor, reading.secondMood) ??
-    pick(r, advisor.quotes);
+    chooseQuote(reading.dateKey, advisor, base.mood, salt) ??
+    chooseQuote(reading.dateKey, advisor, reading.mood, salt) ??
+    chooseQuote(reading.dateKey, advisor, reading.secondMood, salt) ??
+    rotate(advisor.quotes, reading.dateKey, `${advisor.id}:${salt}`);
   const why =
     base.kind === "patron"
       ? `The dice seated them. Born under ${advisor.sign.name}, they're standing in as your patron.`

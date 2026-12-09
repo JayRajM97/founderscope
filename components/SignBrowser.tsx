@@ -28,11 +28,10 @@ function seeded(seed: string) {
   };
 }
 
-/** One short quote per founder, for the floating pills. */
-const PILLS = ADVISORS.map((a) => {
-  const q = [...a.quotes].sort((x, y) => x.text.length - y.text.length)[0];
-  return q && q.text.length <= 56 ? { advisor: a, text: q.text, url: q.url } : null;
-}).filter(Boolean) as { advisor: (typeof ADVISORS)[number]; text: string; url: string }[];
+/** Each founder's short quotes (they fit in a pill); the board picks one per founder each shuffle. */
+const PILLS = ADVISORS.map((a) => ({ advisor: a, shorts: a.quotes.filter((q) => q.text.length <= 56).map((q) => q.text) })).filter(
+  (p) => p.shorts.length > 0,
+);
 
 function useColumns() {
   const [cols, setCols] = useState(3);
@@ -198,8 +197,8 @@ function Scatter({ dateKey }: { dateKey: string }) {
     const pills = [...PILLS]
       .sort(() => r() - 0.5)
       .slice(0, pillCount)
-      .map((p) => ({
-        p,
+      .map((f) => ({
+        p: { advisor: f.advisor, text: f.shorts[Math.floor(r() * f.shorts.length)] },
         ...drop(pill.w, pill.h, 60, true),
         rot: (r() - 0.5) * 30,
         dur: 3.4 + r() * 3,

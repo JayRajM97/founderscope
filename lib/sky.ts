@@ -11,6 +11,10 @@ export interface Sky {
   moonIllumination: number; // 0..1
   waxing: boolean;
   mercuryRetrograde: boolean;
+  /** How far the Moon is through its current sign, 0..30 degrees. */
+  moonDegree: number;
+  venusSign: Sign;
+  marsSign: Sign;
 }
 
 /** Noon UTC on the given calendar day: one shared instant for everyone on that date. */
@@ -34,8 +38,12 @@ export function utcDateKey(now = new Date()): string {
   return now.toISOString().slice(0, 10);
 }
 
+function planetLon(body: Body, t: Date): number {
+  return Ecliptic(GeoVector(body, t, true)).elon;
+}
+
 function mercuryLon(t: Date): number {
-  return Ecliptic(GeoVector(Body.Mercury, t, true)).elon;
+  return planetLon(Body.Mercury, t);
 }
 
 const PHASES: [string, string][] = [
@@ -73,6 +81,9 @@ export function getSky(dateKey: string): Sky {
     moonIllumination: Illumination(Body.Moon, t).phase_fraction,
     waxing: phase < 180,
     mercuryRetrograde: delta < 0,
+    moonDegree: ((moonLon % 360) + 360) % 30,
+    venusSign: signFromLongitude(planetLon(Body.Venus, t)),
+    marsSign: signFromLongitude(planetLon(Body.Mars, t)),
   };
 }
 
