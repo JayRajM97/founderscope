@@ -9,7 +9,6 @@ import SignEmblem from "./SignEmblem";
 import Avatar from "./Avatar";
 
 type Mode = "grid" | "scatter" | "flow";
-const KEY = "fs-signs-view";
 
 const MODES: { id: Mode; label: string; icon: string }[] = [
   { id: "grid", label: "Grid", icon: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" },
@@ -270,16 +269,10 @@ function Flow({ dateKey }: { dateKey: string }) {
 
 /** "Pick your sign" with three ways to browse: the plain grid, a jittery scatter board, or a scrolling wallet stack. */
 export default function SignBrowser({ dateKey, dateLabel }: { dateKey: string | null; dateLabel: string }) {
+  // Always opens on the grid; Scatter and Flow are there to play with, not remembered between visits.
   const [mode, setMode] = useState<Mode>("grid");
-  useEffect(() => {
-    const m = localStorage.getItem(KEY);
-    if (m === "scatter" || m === "flow") setMode(m);
-  }, []);
   function choose(m: Mode) {
     setMode(m);
-    try {
-      localStorage.setItem(KEY, m);
-    } catch {}
   }
 
   return (
