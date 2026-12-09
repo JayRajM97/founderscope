@@ -56,7 +56,7 @@ function Floater({
   dur,
   delay,
   drag,
-  foot = false,
+  scale = 1,
   className,
   children,
 }: {
@@ -66,7 +66,7 @@ function Floater({
   dur: number;
   delay: number;
   drag: boolean;
-  foot?: boolean;
+  scale?: number;
   className: string;
   children: React.ReactNode;
 }) {
@@ -81,11 +81,10 @@ function Floater({
       className={`floater ${className} ${dragging ? "is-dragging" : ""} ${drag ? "can-drag" : ""}`}
       style={
         {
-          // x/y are 0..1 inside a padded box, so a card never hangs off the edge
-          left: `calc(var(--pad-x) + (100% - 2 * var(--pad-x)) * ${x})`,
-          top: foot ? "calc(100% - 48px)" : `calc(var(--pad-y) + (100% - var(--pad-y) - var(--pad-b)) * ${y})`,
+          left: `${x * 100}%`,
+          top: `${y * 100}%`,
           zIndex: z,
-          transform: `translate(-50%, -50%) translate(${off.x}px, ${off.y}px) rotate(${rot}deg)`,
+          transform: `translate(-50%, -50%) translate(${off.x}px, ${off.y}px) rotate(${rot}deg) scale(${scale})`,
         } as React.CSSProperties
       }
       onPointerDown={(e) => {
@@ -157,51 +156,68 @@ function Scatter({ dateKey }: { dateKey: string }) {
 
   const layout = useMemo(() => {
     const r = seeded(`${dateKey}:${round}:${cols}`);
-    const rows = Math.ceil(SIGNS.length / cols);
-    const order = [...SIGNS].sort(() => r() - 0.5);
-    const cards = order.map((s, i) => {
-      const c = i % cols;
-      const row = Math.floor(i / cols);
-      return {
+    // The board in px, so spacing works the same on a phone and a wide screen.
+    const W = Math.min(typeof innerWidth === "number" ? innerWidth : 1280, 1440);
+    const H = cols === 3 ? 1180 : cols === 4 ? 980 : 760;
+    const card = cols === 3 ? { w: 110, h: 168 } : { w: 148, h: 205 };
+    const pill = cols === 3 ? { w: 230, h: 52 } : { w: 260, h: 52 };
+    const placed: { x: number; y: number; w: number; h: number; pill: boolean }[] = [];
+
+    // Best-candidate scattering: try a handful of random spots and keep the one
+    // farthest from everything already down. Random, but no two things stack exactly.
+    const drop = (w: number, h: number, tries: number, pill = false) => {
+      const edge = pill ? 0.55 : 0.45; // pills stay fully on screen; cards may peek a touch
+      let best = { x: 0, y: 0, score: -1 };
+      for (let t = 0; t < tries; t++) {
+        const x = w * edge + r() * (W - w * edge * 2);
+        const y = h * 0.6 + r() * (H - h * 1.2);
+        let score = Infinity;
+        for (const o of placed) {
+          const dx = Math.abs(x - o.x) / ((w + o.w) / 2);
+          const dy = Math.abs(y - o.y) / ((h + o.h) / 2);
+          // two quote pills on top of each other read badly, so keep them farther apart
+          score = Math.min(score, Math.max(dx, dy) * (pill && o.pill ? 0.6 : 1));
+        }
+        if (score > best.score) best = { x, y, score };
+      }
+      placed.push({ x: best.x, y: best.y, w, h, pill });
+      return { x: best.x / W, y: best.y / H };
+    };
+
+    const cards = [...SIGNS]
+      .sort(() => r() - 0.5)
+      .map((s) => ({
         s,
-        x: (c + 0.5) / cols + (r() - 0.5) * (0.5 / cols),
-        y: rows === 1 ? 0.5 : row / (rows - 1) + (r() - 0.5) * (0.3 / rows),
-        rot: (r() - 0.5) * 24,
-        dur: 3.2 + r() * 2.6,
+        ...drop(card.w, card.h, 24),
+        rot: (r() - 0.5) * 64,
+        scale: 0.88 + r() * 0.22,
+        dur: 2.6 + r() * 2.6,
         delay: r() * 4,
-      };
-    });
-    // Pills ride the seams between card rows, plus one band under the last row.
-    const bands = [...Array(rows - 1)].map((_, k) => (k + 0.5) / (rows - 1)).concat(2); // 2 = the foot band
-    const perBand = cols === 3 ? 1 : cols === 4 ? 2 : 3;
-    const picked = [...PILLS].sort(() => r() - 0.5);
-    const pills = bands.flatMap((by, b) =>
-      [...Array(perBand)].map((_, j) => {
-        const base = perBand === 1 ? (b % 2 ? 0.68 : 0.32) : (j + 0.5) / perBand + (b % 2 ? 0.08 : -0.08);
-        return {
-          p: picked[(b * perBand + j) % picked.length],
-          x: Math.min(0.9, Math.max(0.1, base + (r() - 0.5) * 0.08)),
-          foot: by > 1,
-          y: by + (r() - 0.5) * 0.05,
-          rot: (r() - 0.5) * 10,
-          dur: 4 + r() * 3,
-          delay: r() * 5,
-        };
-      }),
-    );
-    return { cards, pills, rows };
+      }));
+    const pillCount = cols === 3 ? 5 : cols === 4 ? 6 : 8;
+    const pills = [...PILLS]
+      .sort(() => r() - 0.5)
+      .slice(0, pillCount)
+      .map((p) => ({
+        p,
+        ...drop(pill.w, pill.h, 60, true),
+        rot: (r() - 0.5) * 30,
+        dur: 3.4 + r() * 3,
+        delay: r() * 5,
+      }));
+    return { cards, pills, H };
   }, [dateKey, round, cols]);
 
   return (
     <div className="scatter-wrap">
-      <div className="scatter" style={{ "--rows": layout.rows } as React.CSSProperties}>
+      <div className="scatter" style={{ height: layout.H }}>
         {layout.cards.map((c) => (
-          <Floater key={c.s.slug} x={c.x} y={c.y} rot={c.rot} dur={c.dur} delay={c.delay} drag={drag} className="floater-card">
+          <Floater key={c.s.slug} x={c.x} y={c.y} rot={c.rot} scale={c.scale} dur={c.dur} delay={c.delay} drag={drag} className="floater-card">
             <Tile s={c.s} />
           </Floater>
         ))}
         {layout.pills.map((q) => (
-          <Floater key={q.p.advisor.id} x={q.x} y={q.y} rot={q.rot} dur={q.dur} delay={q.delay} drag={drag} foot={q.foot} className="floater-pill">
+          <Floater key={q.p.advisor.id} x={q.x} y={q.y} rot={q.rot} dur={q.dur} delay={q.delay} drag={drag} className="floater-pill">
             <span className="quote-pill">
               <Avatar advisor={q.p.advisor} size="sm" />
               <span>

@@ -3739,21 +3739,9 @@ a {
   padding: 10px 0 4px;
 }
 .scatter {
-  --pad-x: 60px;
-  --pad-y: 100px;
-  --pad-b: 175px;
   position: relative;
-  max-width: 1240px;
+  max-width: 1440px;
   margin: 0 auto;
-  height: calc(var(--rows) * 185px + 110px);
-}
-@media (min-width: 640px) {
-  .scatter {
-    --pad-x: 100px;
-    --pad-y: 120px;
-    --pad-b: 195px;
-    height: calc(var(--rows) * 230px + 130px);
-  }
 }
 .floater {
   position: absolute;
@@ -3799,17 +3787,20 @@ a {
   100% {
     transform: translate(0, 0) rotate(0deg);
   }
-  20% {
-    transform: translate(3px, -4px) rotate(1.6deg);
+  15% {
+    transform: translate(5px, -6px) rotate(2.6deg);
   }
-  45% {
-    transform: translate(-3px, 2px) rotate(-1.4deg);
+  35% {
+    transform: translate(-6px, 3px) rotate(-2.2deg);
   }
-  70% {
-    transform: translate(2px, 4px) rotate(1deg);
+  55% {
+    transform: translate(4px, 7px) rotate(1.8deg);
   }
-  85% {
-    transform: translate(-2px, -2px) rotate(-0.6deg);
+  75% {
+    transform: translate(-5px, -3px) rotate(-1.6deg);
+  }
+  90% {
+    transform: translate(2px, -5px) rotate(0.8deg);
   }
 }
 .floater-pill {
