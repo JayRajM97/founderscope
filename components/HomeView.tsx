@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ADVISORS, formatBirthday, patronsOf } from "@/lib/advisors";
+import { ADVISORS, formatBirthday } from "@/lib/advisors";
 import { formatDateKey } from "@/lib/reading";
 import { getSky, isDateKey, localDateKey, Sky, sunSignForBirthday } from "@/lib/sky";
 import { Sign, SIGNS } from "@/lib/zodiac";
@@ -11,7 +11,7 @@ import Mascots from "./Mascots";
 import PopupScene from "./PopupScene";
 import PixelCritters from "./PixelCritters";
 import SignIcon from "./SignIcon";
-import SignEmblem from "./SignEmblem";
+import SignBrowser from "./SignBrowser";
 import Avatar, { photoCredit } from "./Avatar";
 
 export default function HomeView() {
@@ -68,27 +68,10 @@ export default function HomeView() {
           </div>
           <p className="finder-note">Calculated from where the Sun actually was on that day, so cusp birthdays come out right.</p>
         </div>
-        <div className="pick-head">
-          <p className="today-date">
-            <span className="today-dot" aria-hidden="true" />
-            {sky ? formatDateKey(sky.dateKey, { weekday: "long", month: "long", day: "numeric", year: "numeric" }) : "\u00a0"}
-          </p>
-          <h2 id="pick" className="section-title">
-            Pick your sign
-          </h2>
-        </div>
-        <div className="sign-grid">
-          {SIGNS.map((s) => (
-            <Link key={s.slug} href={`/${s.slug}`} className="sign-tile">
-              <span className="sign-glyph">
-                <SignEmblem sign={s} />
-              </span>
-              <span className="sign-name">{s.name}</span>
-              <span className="sign-dates">{s.dates}</span>
-              <span className="sign-patron">{patronsOf(s).map((p) => p.name.split(" ").at(-1)).join(" · ")}</span>
-            </Link>
-          ))}
-        </div>
+        <SignBrowser
+          dateKey={sky?.dateKey ?? null}
+          dateLabel={sky ? formatDateKey(sky.dateKey, { weekday: "long", month: "long", day: "numeric", year: "numeric" }) : "\u00a0"}
+        />
 
       </section>
 
